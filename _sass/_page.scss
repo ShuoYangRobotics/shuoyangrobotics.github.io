@@ -378,6 +378,7 @@
    ========================================================================== */
 
 .page__related {
+  width: 100%;
   margin-top: 2em;
   padding-top: 1em;
   border-top: 1px solid $border-color;
@@ -386,6 +387,7 @@
 
   @include breakpoint($large) {
     @include pre(2.5 of 12);
+    width: span(7.5 of 12);
   }
 
   a {
