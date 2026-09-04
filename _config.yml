@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Shuo Yang's Personal Website"
 title_separator          : "-"
 name                     : &name "Shuo Yang"
-description              : &description "Robotics researcher, engineer, and co-founder of Mondo Tech"
+description              : &description "Robotics researcher, engineer, and co-founder of Mondo Robotics"
 url                      : https://ShuoYangRobotics.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ShuoYangRobotics/ShuoYangRobotics.github.io"
@@ -57,7 +57,7 @@ yandex_site_verification :
 
 # Social Sharing
 twitter:
-  username               : &twitter
+  username               : &twitter "ShuoYangAIR"
 facebook:
   username               :
   app_id                 :
@@ -82,7 +82,7 @@ analytics:
 author:
   name             : "Shuo Yang"
   avatar           : "profile.png"
-  bio              : "Co-founder and CTO of Mondo Tech"
+  bio              : "Co-founder and CTO of Mondo Robotics"
   location         : "Palo Alto, CA"
   employer         :
   pubmed           : #"https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"

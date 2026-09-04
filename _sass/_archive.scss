@@ -28,7 +28,7 @@
 }
 
 .archive__subtitle {
-  margin: 1.414em 0 0;
+  margin: 1.8em 0 0.6em;
   padding-bottom: 0.5em;
   font-size: $type-size-5;
   color: mix(#fff, $gray, 25%);
@@ -40,8 +40,9 @@
 }
 
 .archive__item-title {
-  margin-bottom: 0.25em;
+  margin-bottom: 0.2em;
   font-family: $sans-serif-narrow;
+  line-height: 1.3;
 
   a + a {
     opacity: 0.5;
@@ -58,12 +59,19 @@
 }
 
 .archive__item-excerpt {
-  margin-top: 0;
-  font-size: $type-size-6;
+  max-width: 48rem;
+  margin-top: 0.35em;
+  color: mix(#fff, $text-color, 10%);
+  font-size: 0.9em;
+  line-height: 1.6;
 
   & + p {
     text-indent: 0;
   }
+}
+
+.archive__item {
+  padding: 0.65em 0 1em;
 }
 
 .archive__item-teaser {
@@ -90,6 +98,8 @@
    ========================================================================== */
 
 .list__item {
+  border-bottom: 1px solid $border-color;
+
   @include breakpoint($medium) {
     padding-right: $right-sidebar-width-narrow;
   }
@@ -104,6 +114,8 @@
 
   .page__meta {
     margin: 0 0 4px;
+    color: mix(#fff, $gray, 20%);
+    font-size: $type-size-6;
   }
 }
 

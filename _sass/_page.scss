@@ -16,6 +16,12 @@
   }
 }
 
+#main.main--wide {
+  @include breakpoint($x-large) {
+    max-width: 1560px;
+  }
+}
+
 .page {
   @include breakpoint($large) {
     @include span(10 of 12 last);
@@ -34,6 +40,18 @@
   }
 }
 
+.page--wide {
+  @include breakpoint($large) {
+    @include span(10 of 12 last);
+    @include prefix(0.5 of 12);
+    @include suffix(0 of 12);
+  }
+
+  .page__content {
+    max-width: none;
+  }
+}
+
 .page__title {
   margin-top: 0;
   line-height: 1;
@@ -49,14 +67,21 @@
 }
 
 .page__content {
+  line-height: 1.75;
+  max-width: 760px;
 
   h2 {
+    margin-top: 1.6em;
     padding-bottom: 0.5em;
     border-bottom: 1px solid $border-color;
   }
 
+  h3 {
+    margin-top: 1.5em;
+  }
+
   p, li, dl {
-    font-size: 1em;
+    font-size: 1.05em;
   }
 
   /* paragraph indents */
@@ -98,6 +123,94 @@
 
   .small {
     font-size: $type-size-6;
+  }
+
+  .post-note {
+    margin: 0 0 1.5em;
+    color: mix(#fff, $gray, 15%);
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+
+  .bilingual-post {
+    width: 100%;
+    max-width: none;
+    margin-top: 1.25em;
+  }
+
+  .bilingual-post__labels,
+  .bilingual-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .bilingual-post__labels {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0;
+    color: mix(#fff, $gray, 20%);
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+    font-weight: bold;
+    background: rgba($background-color, 0.96);
+    border-bottom: 1px solid $border-color;
+  }
+
+  .bilingual-block {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid $border-color;
+
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h2,
+    h3 {
+      padding-bottom: 0;
+      border-bottom: 0;
+      line-height: 1.35;
+    }
+
+    p:last-child,
+    h2:last-child,
+    h3:last-child {
+      margin-bottom: 0;
+    }
+
+    [lang="zh-CN"] {
+      color: mix(#000, $text-color, 8%);
+      line-height: 1.9;
+      word-break: break-word;
+    }
+
+    [lang="en"] {
+      color: mix(#fff, $text-color, 10%);
+      line-height: 1.7;
+    }
+  }
+
+  .bilingual-image {
+    margin: 2rem 0 0;
+    text-align: center;
+
+    img {
+      max-width: 360px;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  @include breakpoint($medium-wide) {
+    .bilingual-post__labels,
+    .bilingual-block {
+      grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1fr);
+      gap: clamp(1.25rem, 3vw, 3.5rem);
+    }
   }
 
   /* blockquote citations */

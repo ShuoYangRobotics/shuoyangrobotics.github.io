@@ -18,7 +18,7 @@ Education
 Work experience
 ======
 * 2025.6-: Co-founder & CTO
-  * Mondo Tech
+  * Mondo Robotics
 
 * 2023-2025: Staff Humanoid AI/Robotics Engineer
   * Tesla
