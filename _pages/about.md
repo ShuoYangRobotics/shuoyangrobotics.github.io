@@ -22,7 +22,9 @@ Research Statement
 ------------------
 What would it take for a robot to pick up a cup of water mid-stride? A foundation model might describe how the hand should slow as it approaches the cup, predict how the water will move, and produce either direct robot actions or code for a controller. I call this **physical alignment** when those representations agree closely enough to reproduce the intended behavior on hardware. In this case, either way of controlling the robot should let it keep walking and lift the cup without spilling.
 
-My goal is **general physical alignment** (GPA). I want to know how well that consistency holds across tasks, robot bodies, and environments. I came to this question through my work on the duality between state estimation and control in legged robots. I use factor graphs to estimate how a robot actually moved and constrained trajectory optimization to plan how it should move. Comparing the two on hardware lets me trace where a prediction and a physical outcome diverge. My open-source control and estimation software is on [GitHub](https://github.com/ShuoYangRobotics).
+My goal is **general physical alignment** (GPA). I want to know how well a model’s descriptions and predictions match what a robot actually does as the task, the robot’s body, or its surroundings change. I came to this question through my work on the duality between state estimation and control in legged robots. As more roboticists train control policies end to end, I see a renewed role for physics-based methods in testing that alignment. When a model predicts where a robot’s foot will land, I can use the robot’s dynamics to check whether the step is feasible and sensor data to estimate where the foot actually landed.
+
+My open-source control and estimation software is on [GitHub](https://github.com/ShuoYangRobotics).
 
 
 Robot Gallery
