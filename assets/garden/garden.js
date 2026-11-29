@@ -3,7 +3,6 @@ const rail = [...root.querySelectorAll('[data-stop]')];
 const stops = rail.map((a) => ({ year: a.textContent.trim(), x: Number(a.dataset.x), z: Number(a.dataset.z) }));
 const scenes = [...root.querySelectorAll('.garden-entry')];
 const pictures = scenes.map((entry) => entry.querySelector('.garden-picture'));
-const buttons = [...root.querySelectorAll('[data-style]')];
 const stepper = root.querySelector('.garden-stepper');
 const stage = root.querySelector('.garden-stage');
 const canvas = root.querySelector('canvas');
@@ -17,13 +16,18 @@ let selected = Math.max(
   0,
   scenes.findIndex((story) => story.id === linkedStop)
 );
-let style = params.get('style');
-if (!buttons.some((button) => button.dataset.style === style)) style = document.body.dataset.style;
+const defaultStyle = document.body.dataset.style;
+const previewStyle = params.get('style');
+const style = ['silver', 'blueprint'].includes(previewStyle) ? previewStyle : defaultStyle;
+if (style !== defaultStyle) {
+  document.body.dataset.style = style;
+  poster.src = new URL('./' + style + '.webp', import.meta.url).href;
+}
 
 function syncLanguages() {
   document.querySelectorAll('.language-switch a').forEach((link) => {
     const url = new URL(link.href);
-    url.searchParams.set('style', style);
+    if (style !== defaultStyle) url.searchParams.set('style', style);
     if (selected) url.searchParams.set('year', stops[selected].year);
     else url.searchParams.delete('year');
     link.href = url.href;
@@ -51,19 +55,6 @@ function select(index, move = true) {
   stepper.querySelector('[data-step="1"]').disabled = index === stops.length - 1;
   if (move && scene) scene.moveTo(index);
 }
-function useStyle(next, changeUrl) {
-  style = next;
-  document.body.dataset.style = style;
-  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === style)));
-  poster.src = new URL('./' + style + '.webp', import.meta.url).href;
-  if (changeUrl) {
-    const u = new URL(location.href);
-    u.searchParams.set('style', style);
-    history.replaceState(history.state, '', u);
-  }
-  syncLanguages();
-  if (scene) scene.setStyle(style);
-}
 rail.forEach((a, i) =>
   a.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -74,11 +65,6 @@ rail.forEach((a, i) =>
 stepper
   .querySelectorAll('button')
   .forEach((b) => b.addEventListener('click', () => select(selected + Number(b.dataset.step))));
-buttons.forEach((b) =>
-  b.addEventListener('click', () => {
-    if (b.dataset.style !== style) useStyle(b.dataset.style, true);
-  })
-);
 root.querySelector('.garden-bio-link').addEventListener('click', () => {
   bio.open = true;
 });
@@ -89,10 +75,8 @@ function followHash() {
 }
 window.addEventListener('hashchange', followHash);
 select(selected, false);
-useStyle(style, false);
 followHash();
 stepper.hidden = false;
-root.querySelector('.garden-studies').hidden = false;
 
 function showThought(index, x, y) {
   if (!stage.classList.contains('is-ready')) return;

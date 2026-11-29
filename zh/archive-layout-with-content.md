@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: 归档页面排版示例
 permalink: /zh/archive-layout-with-content/
 layout: archive

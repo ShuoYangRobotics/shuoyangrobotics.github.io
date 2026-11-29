@@ -1,39 +1,19 @@
 ---
 title: 条款与隐私政策
 permalink: /zh/terms/
-modified: 2016-06-06
+modified: 2026-11-29
 ---
 
-{% include base_path %}
-{% include toc %}
+## 访问本站
 
-## 隐私政策
+本站托管在 GitHub Pages。出于安全考虑，GitHub 会记录访客的 IP 地址。[GitHub Pages 的数据收集说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
 
-我非常重视访客的隐私。这份政策说明本站会接收和收集哪些个人信息，以及这些信息的用途。
+我使用 Google Analytics 了解大家阅读了哪些页面。有些页面还嵌入了 YouTube 视频。加载这些服务时，浏览器会向 Google 发送当前页面的网址、IP 地址等信息。Google 也可能读取或设置 Cookie。[Google 如何使用来自其他网站的信息](https://policies.google.com/technologies/partner-sites?hl=zh-CN)
 
-未经你本人明确同意，我不会向任何人分享你的电子邮箱或其他个人信息。
+## 语言偏好
 
-### 日志文件
+点击 EN 或 CN 后，本站会在浏览器中记住你的选择，下次访问首页时会使用相应的语言。清除本站的浏览器数据即可重置这项偏好。
 
-与许多网站一样，本站使用日志来了解访客何时、从何处以及多频繁地访问本站。日志包含：
+## 电子邮件
 
-- 互联网协议（IP）地址
-- 浏览器类型
-- 网络服务提供商（ISP）
-- 访问日期与时间
-- 来源页面与离开时所在页面
-- 点击次数
-
-以上信息不会与可以识别个人身份的信息关联。
-
-### Cookie 与网络信标
-
-当你发表评论时，网站会在电脑上保存便于使用的 Cookie，以便下次评论时更快登录 [Disqus](http://disqus.com)。
-
-第三方广告服务商也可能在浏览器中写入或读取 Cookie，或通过网络信标收集信息。本站无法访问或控制这些 Cookie。关于它们的使用方式和退出方法，请查阅相应服务商的隐私政策。
-
-你可以在浏览器设置中禁用 Cookie，具体步骤可在浏览器官方网站上找到。
-
-#### Google Analytics
-
-我使用 Google Analytics 了解访客如何使用本站。它通过 Cookie 和网络信标汇总访问趋势，不识别个别访客。详见 [Google Analytics 隐私政策](http://www.google.com/analytics/learn/privacy.html)。
+如果你给我发邮件，只有征得你同意，我才会向他人分享你的邮箱地址或你在邮件中提供的个人信息。

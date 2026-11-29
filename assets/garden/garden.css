@@ -42,7 +42,7 @@
   position: relative;
 }
 .garden-intro { padding: 2.8rem 0; position: relative; z-index: 1; }
-.garden-instructions, .garden-dateline p, .garden-studies, .garden-rail {
+.garden-instructions, .garden-dateline p, .garden-rail {
   font-size: 14px; letter-spacing: .01em;
 }
 .garden-home #garden-title {
@@ -127,14 +127,11 @@
 .garden-memory h2 { font-size: clamp(22px, 2.15vw, 34px); font-weight: 550; letter-spacing: -.048em; margin: 0 0 7px; color: var(--ink); line-height: 1.14; }
 .garden-memory p { font-size: 1rem; line-height: 1.55; color: var(--muted); margin: 0 0 8px; }
 .garden-stepper { display: flex; gap: 6px; position: absolute; top: 83px; right: 0; }
-.garden-stepper button, .garden-studies button {
+.garden-stepper button {
   appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); cursor: pointer; font: inherit;
 }
 .garden-stepper button { width: 36px; height: 36px; font-size: 20px; }
 .garden-stepper button:disabled { opacity: .32; cursor: default; }
-.garden-studies { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 19px 0; color: var(--muted); }
-.garden-studies button { padding: 7px 10px; }
-.garden-studies button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .garden-biography { border-top: 1px solid var(--line); margin-top: 30px; }
 .garden-biography summary { cursor: pointer; padding: 16px 0; font-weight: 550; }
 .garden-bio-body { display: grid; grid-template-columns: minmax(170px, .4fr) minmax(0, 1.6fr); gap: 32px; }

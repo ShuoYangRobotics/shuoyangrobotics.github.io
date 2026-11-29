@@ -17,6 +17,16 @@ Dir.glob(File.join(directory, "**", "*.html")).each do |path|
     issues << "#{path}: the home link must contain the site name exactly once"
   end
 
+  if document.at_css("main.robot-garden") && site_name
+    titles = [document.at_css("title")&.text, document.at_css('meta[property="og:title"]')&.[]("content")]
+    if document.at_css('meta[name="twitter:card"]')
+      titles << document.at_css('meta[name="twitter:title"]')&.[]("content")
+    end
+    unless titles.all? { |title| title == site_name["content"] }
+      issues << "#{path}: browser and share titles must match the localized homepage name"
+    end
+  end
+
   main = document.at_css("#main")
   headings = main.css("h1, h2, h3, h4, h5, h6")
   issues << "#{path}: empty heading" if headings.any? { |h| h.text.strip.empty? }

@@ -32,7 +32,7 @@ async function main() {
         content:
           'html, body, .garden-hero, .garden-stage {background:transparent!important}' +
           '.garden-stage {position:fixed!important;inset:0!important;width:1120px!important;height:700px!important;z-index:100!important;border:0!important}' +
-          '.garden-stage::after,.garden-poster,.garden-intro,.garden-instructions,.masthead,#garden-story,.garden-studies,.garden-biography,.page__footer{visibility:hidden!important}'
+          '.garden-stage::after,.garden-poster,.garden-intro,.garden-instructions,.masthead,#garden-story,.garden-biography,.page__footer{visibility:hidden!important}'
       });
       await page.waitForTimeout(250);
       const png = path.join(temp, style + '.png');

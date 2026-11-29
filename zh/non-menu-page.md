@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: 未列入菜单的页面
 permalink: /zh/non-menu-page/
 author_profile: true

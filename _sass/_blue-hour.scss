@@ -66,6 +66,7 @@ a:hover { color: var(--ink); }
   line-height: 1.08;
   margin: 0 0 .55em;
 }
+.page__title, .page__content h2, .page__content h3 { text-wrap: balance; }
 .page__content, .archive { line-height: 1.65; }
 .page:not(.page--wide) .page__content { max-width: 69ch; }
 html:lang(zh) .page:not(.page--wide) .page__content { max-width: 38em; line-height: 1.85; }

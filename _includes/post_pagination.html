@@ -17,12 +17,12 @@
     {% if previous_entry %}
       <a href="{{ base_path }}{{ previous_entry.url }}" class="pagination--pager" title="{{ previous_entry.title | markdownify | strip_html }}">{{ ui.pagination_previous | default: "Previous" }}</a>
     {% else %}
-      <a href="#" class="pagination--pager disabled">{{ ui.pagination_previous | default: "Previous" }}</a>
+      <span class="pagination--pager disabled" aria-disabled="true">{{ ui.pagination_previous | default: "Previous" }}</span>
     {% endif %}
     {% if next_entry %}
       <a href="{{ base_path }}{{ next_entry.url }}" class="pagination--pager" title="{{ next_entry.title | markdownify | strip_html }}">{{ ui.pagination_next | default: "Next" }}</a>
     {% else %}
-      <a href="#" class="pagination--pager disabled">{{ ui.pagination_next | default: "Next" }}</a>
+      <span class="pagination--pager disabled" aria-disabled="true">{{ ui.pagination_next | default: "Next" }}</span>
     {% endif %}
   </nav>
 {% endif %}

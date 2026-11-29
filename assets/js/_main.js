@@ -26,35 +26,40 @@ $(document).ready(function(){
   // init sticky sidebar
   $(".sticky").Stickyfill();
 
-  var stickySideBar = function(){
-    var show = $(".author__urls-wrapper button").length === 0 ? $(window).width() > 1024 : !$(".author__urls-wrapper button").is(":visible");
-    // console.log("has button: " + $(".author__urls-wrapper button").length === 0);
-    // console.log("Window Width: " + windowWidth);
-    // console.log("show: " + show);
-    //old code was if($(window).width() > 1024)
-    if (show) {
-      // fix
+  var profileButton = $(".author__urls-wrapper button");
+  var profileLinks = $("#author-profile-links");
+  var desktopSidebar;
+
+  function setProfileOpen(open) {
+    profileButton.attr("aria-expanded", String(open)).toggleClass("open", open && !desktopSidebar);
+    profileLinks.toggle(open);
+  }
+
+  function syncSidebar() {
+    // The homepage profile starts inside a closed biography disclosure.
+    var desktop = profileButton.length ? profileButton.css("display") === "none" : $(window).width() > 1024;
+    if (desktop) {
       Stickyfill.rebuild();
       Stickyfill.init();
-      $(".author__urls").show();
     } else {
-      // unfix
       Stickyfill.stop();
-      $(".author__urls").hide();
     }
-  };
+    if (desktopSidebar !== desktop) {
+      desktopSidebar = desktop;
+      setProfileOpen(desktop);
+    }
+  }
 
-  stickySideBar();
-
-  $(window).resize(function(){
-    stickySideBar();
+  syncSidebar();
+  $(window).on("resize", syncSidebar);
+  profileButton.on("click", function() {
+    setProfileOpen(profileButton.attr("aria-expanded") !== "true");
   });
-
-  // Follow menu drop down
-
-  $(".author__urls-wrapper button").on("click", function() {
-    $(".author__urls").fadeToggle("fast", function() {});
-    $(".author__urls-wrapper button").toggleClass("open");
+  profileButton.parent().on("keydown", function(event) {
+    if (event.key === "Escape" && !desktopSidebar && profileButton.attr("aria-expanded") === "true") {
+      setProfileOpen(false);
+      profileButton.focus();
+    }
   });
 
   // init smooth scroll

@@ -1,6 +1,6 @@
 # The robot garden
 
-Blue Hour opens Shuo Yang’s English and Chinese homepages. A silver humanoid with a dark visor walks between five career milestones in a moonlit garden. Approaching a year opens its story. Silver Garden and Blueprint are available from the style controls.
+Blue Hour opens Shuo Yang’s English and Chinese homepages. A silver humanoid with a dark visor walks between five career milestones in a moonlit garden. Approaching a year opens its story. The links below open the two earlier design studies.
 
 The opening pairs the garden title with a single line about Shuo’s work and a biography link. Across both editions, midnight blue and silver carry through the navigation, archive lists, articles and footer. The site serves Source Sans 3 locally for Latin text and uses native Chinese sans-serif faces, including PingFang SC and Microsoft YaHei. Article columns have a maximum line length for extended reading. [Publications preview](previews/publications-en.jpg) · [Chinese essay preview](previews/essay-zh.jpg)
 
@@ -38,10 +38,12 @@ Starting in 2013, a photo appears in a thought bubble above the guide’s head. 
 
 - Click or tap open ground to walk there. Focus the garden and use the arrows or W, A, S and D to steer. Walking near a station opens its story.
 - Select a ground marker, year in the rail, or previous/next control to visit a station directly. The ground path stays in view as the robot travels.
-- Use the garden style controls below the story to compare the three studies in place. The URL records the chosen style and year. EN and CN carry both between homepages.
+- Select a year to link directly to its story. Switching between EN and CN keeps the selected year and any design preview opened from this document.
 - The full biography opens below the garden with the portrait, contact links, research and robot gallery. A static illustration and the year controls work when WebGL is unavailable. With JavaScript disabled, all five stories appear in order. Reduced-motion visitors can select a point or year to jump there.
 
 ## Local review tools
+
+The [prepublication review](prepublication-review.md) records the design and copy findings for both languages and the checks run against the local build.
 
 From the repository root, run the existing Jekyll bundle on the loopback interface. The development configuration disables analytics. Jekyll excludes this design folder from the generated site.
 

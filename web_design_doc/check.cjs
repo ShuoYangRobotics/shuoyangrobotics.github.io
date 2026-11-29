@@ -95,13 +95,12 @@ async function check() {
     await page.locator('[data-step="1"]').click();
     await isStop(page, '2025');
     assert(await page.locator('[data-step="1"]').isDisabled());
-    for (const style of ['silver', 'moon', 'blueprint']) {
-      await page.locator('[data-style="' + style + '"]:is(button)').click();
-      await page.waitForFunction((value) => document.body.dataset.style === value, style);
-      assert.equal(new URL(page.url()).searchParams.get('style'), style);
-      assert.equal(await page.locator('button[data-style="' + style + '"]').getAttribute('aria-pressed'), 'true');
+    for (const style of ['silver', 'blueprint', 'moon']) {
+      await page.goto(origin + '/?year=2025&style=' + style);
+      await ready(page);
+      assert.equal(await page.locator('body').getAttribute('data-style'), style);
+      await checkThought(page, '2025');
     }
-    await page.locator('button[data-style="moon"]').click();
     await page.locator('.language-switch a[hreflang="zh-CN"]').click();
     await ready(page);
     assert.equal(new URL(page.url()).pathname, '/zh/');
@@ -110,6 +109,7 @@ async function check() {
     for (const edition of ['/', '/zh/']) {
       await page.goto(origin + edition, { waitUntil: 'domcontentloaded' });
       await ready(page);
+      assert.equal(await page.locator('.garden-studies, button[data-style]').count(), 0);
       for (const link of await page.locator('[data-stop]').all()) {
         await link.click();
         const year = (await link.innerText()).trim();

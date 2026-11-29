@@ -7,8 +7,6 @@ en:
   controls: Tap to walk · Arrow keys to steer
   scene: A silver humanoid in a robot garden. Use arrow keys or W, A, S, D to walk. Select a year below to visit a stop directly.
   stops: Career timeline
-  design: Garden style
-  styles: {moon: Blue Hour, silver: Silver Garden, blueprint: Blueprint}
   details: Biography & robot gallery
   photo_credits: Garden photo credits
   previous: Previous stop
@@ -21,8 +19,6 @@ zh:
   controls: 点地面行走 · 用方向键移动
   scene: 花园里有一台银色人形机器人。使用方向键或 W、A、S、D 行走，也可在时间线上直接选择年份。
   stops: 职业时间线
-  design: 花园风格
-  styles: {moon: 蓝调时刻, silver: 银色庭园, blueprint: 工程蓝图}
   details: 个人简介与机器人影像
   photo_credits: 花园图片来源
   previous: 上一站

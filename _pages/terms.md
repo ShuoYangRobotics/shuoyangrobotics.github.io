@@ -1,39 +1,19 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
-modified: 2016-06-06
+modified: 2026-11-29
 ---
 
-{% include base_path %}
-{% include toc %}
+## Visiting the site
 
-## Privacy Policy
+GitHub Pages hosts this website. GitHub records visitors’ IP addresses for security. [GitHub Pages data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+I use Google Analytics to see which pages people read. Some pages also embed YouTube videos. When these services load, your browser sends information such as the page address and your IP address to Google. Google may read or set cookies. [How Google uses information from other sites](https://policies.google.com/technologies/partner-sites)
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+## Your language preference
 
-### Log Files
+When you select EN or CN, this site saves your choice in your browser so the homepage can open in that language on your next visit. Clearing this site’s browser data resets the preference.
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+## Email
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
-
-All of this information is not linked to anything that is personally identifiable.
-
-### Cookies and Web Beacons
-
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
-
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
-
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
-
-#### Google Analytics
-
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+If you email me, I will only share your email address or the personal information you send me with your consent.

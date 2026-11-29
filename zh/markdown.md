@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Markdown 指南
 permalink: /zh/markdown/
 author_profile: true

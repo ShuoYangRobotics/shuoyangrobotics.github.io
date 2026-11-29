@@ -7,6 +7,6 @@ date: 2017-03-03
 location: "Pittsburgh"
 ---
 
-[More information here](https://www.youtube.com/watch?v=qRMCd7mLmmo)
+I gave this seminar at Carnegie Mellon University before I joined the Robotics Institute as a PhD student.
 
-A seminar talk I gave at CMU before I attended as a PhD student.
+[Watch the seminar recording](https://www.youtube.com/watch?v=qRMCd7mLmmo)

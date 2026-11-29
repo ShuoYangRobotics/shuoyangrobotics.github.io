@@ -6,7 +6,8 @@
       <li><strong>{{ ui.follow_label }}</strong></li>
     {% endif %}
     {% if site.twitter.username %}
-      <li><a href="https://twitter.com/{{ site.twitter.username }}"><i class="fab fa-twitter-square" aria-hidden="true"></i> Twitter</a></li>
+      {% assign x_handle = site.twitter.username | remove_first: '@' %}
+      <li><a href="https://x.com/{{ x_handle | url_encode }}" aria-label="{{ ui.x_profile_label | default: 'X profile for @%s' | replace: '%s', x_handle | escape }}">X</a></li>
     {% endif %}
     {% if site.facebook.username %}
       <li><a href="https://facebook.com/{{ site.facebook.username }}"><i class="fab fa-facebook-square" aria-hidden="true"></i> Facebook</a></li>

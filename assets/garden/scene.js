@@ -635,24 +635,6 @@ function makeHumanoid() {
   return { robot, pose, head };
 }
 
-function disposeTree(group) {
-  const geometries = new Set(),
-    materials = new Set(),
-    textures = new Set();
-  group.traverse((o) => {
-    if (o.geometry) geometries.add(o.geometry);
-    if (o.material) materials.add(o.material);
-    if (o.isInstancedMesh) o.dispose();
-  });
-  for (const m of materials) {
-    if (m.map) textures.add(m.map);
-    m.dispose();
-  }
-  for (const t of textures) t.dispose();
-  for (const g of geometries) g.dispose();
-  group.removeFromParent();
-}
-
 export function mountGarden(canvas, stops, style, initialIndex, onArrive, onThought) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.7));
@@ -680,7 +662,7 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive, onThou
   const rim = new THREE.DirectionalLight(0xb1d5ff, 0.92);
   rim.position.set(3, 7, -6);
   scene.add(rim);
-  let terrain = makeTerrain(scene, style, stops);
+  const terrain = makeTerrain(scene, style, stops);
   const { robot, pose, head } = makeHumanoid();
   const headPoint = new THREE.Vector3();
   scene.add(robot);
@@ -872,16 +854,6 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive, onThou
     else queue.push(target.clone());
     wake();
   });
-  function setStyle(next) {
-    style = next;
-    disposeTree(terrain.group);
-    terrain = makeTerrain(scene, style, stops);
-    sun.color.set(looks[style].light);
-    hemi.intensity = style === 'moon' ? 0.95 : 1.18;
-    renderer.toneMappingExposure = style === 'moon' ? 0.85 : 1.0;
-    renderer.shadowMap.needsUpdate = true;
-    resize();
-  }
   function visibility() {
     if (document.hidden) {
       keys.clear();
@@ -903,5 +875,5 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive, onThou
     }).observe(canvas);
   renderer.shadowMap.needsUpdate = true;
   resize();
-  return { moveTo, setStyle };
+  return { moveTo };
 }
