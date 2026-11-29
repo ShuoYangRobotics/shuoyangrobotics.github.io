@@ -34,6 +34,8 @@ Each style has a full-resolution desktop capture. The phone capture shows how th
 
 The route follows dates from the existing CV. The last marker uses the founding year and looks ahead to Beni. The humanoid is an original guide. Its feet alternate between planting and swinging, and its arms counterbalance each step. Story copy, destinations and the five ground coordinates live together in the bilingual data file. [CV](../_pages/cv.md) · [Original biography](../_pages/about.md) · [Garden data](../_data/garden.yml)
 
+Starting in 2013, a photo appears in a thought bubble above the guide’s head. DJI Phantom, Unitree A1, Tesla Optimus and Mondo Beni identify the next four stops. The bubble follows the robot within each stop and disappears between stops. In the static version, each photo sits beside its story. [Waypoint preview](previews/waypoints.jpg) · [Photo credits and licenses](../assets/garden/thoughts/CREDITS.txt)
+
 - Click or tap open ground to walk there. Focus the garden and use the arrows or W, A, S and D to steer. Walking near a station opens its story.
 - Select a ground marker, year in the rail, or previous/next control to visit a station directly. The ground path stays in view as the robot travels.
 - Use the garden style controls below the story to compare the three studies in place. The URL records the chosen style and year. EN and CN carry both between homepages.

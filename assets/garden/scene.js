@@ -632,7 +632,7 @@ function makeHumanoid() {
     }
   }
   pose(0, 0);
-  return { robot, pose };
+  return { robot, pose, head };
 }
 
 function disposeTree(group) {
@@ -653,7 +653,7 @@ function disposeTree(group) {
   group.removeFromParent();
 }
 
-export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
+export function mountGarden(canvas, stops, style, initialIndex, onArrive, onThought) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.7));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -681,7 +681,8 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
   rim.position.set(3, 7, -6);
   scene.add(rim);
   let terrain = makeTerrain(scene, style, stops);
-  const { robot, pose } = makeHumanoid();
+  const { robot, pose, head } = makeHumanoid();
+  const headPoint = new THREE.Vector3();
   scene.add(robot);
   robot.rotation.y = -0.85;
   robot.position.set(stops[initialIndex].x, 0.16, stops[initialIndex].z);
@@ -716,10 +717,18 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
     active = true;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   function draw() {
+    const nearby = stops.findIndex((s) => Math.hypot(s.x - robot.position.x, s.z - robot.position.z) < 0.72);
+    if (!scripted && nearby >= 0 && nearby !== selected) {
+      selected = nearby;
+      onArrive(nearby);
+    }
     contact.position.set(robot.position.x, 0.139, robot.position.z);
     contact.rotation.y = robot.rotation.y;
     terrain.stopRings.forEach((ring, i) => ring.scale.setScalar(i === selected ? 1.14 : 1));
     renderer.render(scene, camera);
+    // Use the actual head pose and camera even while passing intermediate stations.
+    headPoint.set(0, 0.21, 0).applyMatrix4(head.matrixWorld).project(camera);
+    onThought(nearby, (headPoint.x + 1) / 2, (1 - headPoint.y) / 2);
   }
   function resize() {
     const { width: w, height: h } = canvas.getBoundingClientRect();
@@ -808,14 +817,6 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
       const travel = Math.hypot(robot.position.x - lastX, robot.position.z - lastZ);
       distanceWalked += travel;
       walking = travel > 0.00001;
-    }
-    if (!scripted) {
-      stops.forEach((s, i) => {
-        if (i !== selected && Math.hypot(s.x - robot.position.x, s.z - robot.position.z) < 0.72) {
-          selected = i;
-          onArrive(i);
-        }
-      });
     }
     strideWeight = reduced.matches ? 0 : THREE.MathUtils.clamp(strideWeight + (walking ? 1 : -1) * dt * 7, 0, 1);
     pose(distanceWalked, strideWeight);

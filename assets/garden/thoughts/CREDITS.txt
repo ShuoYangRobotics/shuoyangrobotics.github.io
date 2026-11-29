@@ -1,0 +1,22 @@
+Robot garden photographs / 机器人花园图片来源
+
+DJI Phantom
+“DJI-Phantom1.png” by DJI technologies.
+https://commons.wikimedia.org/wiki/File:DJI-Phantom1.png
+Cropped and converted to WebP. This adaptation is licensed under CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Unitree A1
+Shuo Yang’s quadruped controller project, images/robot.png.
+Resized and converted to WebP.
+https://shuoyangrobotics.github.io/portfolio/portfolio-1/
+
+Tesla Optimus
+“Optimus Tesla.jpg” by Benjamin Ceci, photographed on 6 September 2023.
+Released into the public domain by the photographer. Cropped and converted to WebP.
+https://commons.wikimedia.org/wiki/File:Optimus_Tesla.jpg
+
+Mondo Beni
+Mondo Robotics launch image from Shuo Yang’s “A Promise Made Real: Meet Beni.”
+A detail of the original images/beni-launch.webp.
+https://shuoyangrobotics.github.io/posts/2026/07/meet-beni/

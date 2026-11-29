@@ -2,6 +2,7 @@ const root = document.querySelector('[data-garden]');
 const rail = [...root.querySelectorAll('[data-stop]')];
 const stops = rail.map((a) => ({ year: a.textContent.trim(), x: Number(a.dataset.x), z: Number(a.dataset.z) }));
 const scenes = [...root.querySelectorAll('.garden-entry')];
+const pictures = scenes.map((entry) => entry.querySelector('.garden-picture'));
 const buttons = [...root.querySelectorAll('[data-style]')];
 const stepper = root.querySelector('.garden-stepper');
 const stage = root.querySelector('.garden-stage');
@@ -9,6 +10,7 @@ const canvas = root.querySelector('canvas');
 const poster = root.querySelector('.garden-poster');
 const bio = root.querySelector('#biography');
 let scene = null;
+let thought = null;
 const params = new URLSearchParams(location.search);
 const linkedStop = location.hash.startsWith('#stop-') ? location.hash.slice(1) : 'stop-' + params.get('year');
 let selected = Math.max(
@@ -92,8 +94,29 @@ followHash();
 stepper.hidden = false;
 root.querySelector('.garden-studies').hidden = false;
 
+function showThought(index, x, y) {
+  if (!stage.classList.contains('is-ready')) return;
+  const picture = pictures[index] || null;
+  if (thought !== picture) {
+    if (thought) thought.hidden = true;
+    thought = picture;
+    if (thought) thought.hidden = false;
+  }
+  if (thought) {
+    thought.style.setProperty('--head-x', (x * 100).toFixed(2) + '%');
+    thought.style.setProperty('--head-y', (y * 100).toFixed(2) + '%');
+    thought.classList.toggle('thought-left', x > 0.6);
+  }
+}
+
 function usePoster() {
   stage.classList.remove('is-ready');
+  pictures.forEach((picture, i) => {
+    if (!picture) return;
+    if (picture.parentElement === stage) scenes[i].querySelector('.garden-memory').prepend(picture);
+    picture.hidden = false;
+  });
+  thought = null;
   canvas.hidden = true;
   canvas.tabIndex = -1;
   scene = null;
@@ -102,9 +125,15 @@ function usePoster() {
 canvas.addEventListener('webglcontextlost', usePoster, { once: true });
 try {
   const { mountGarden } = await import('./scene.js');
-  scene = mountGarden(canvas, stops, style, selected, (index) => select(index, false));
-  canvas.tabIndex = 0;
+  for (const picture of pictures) {
+    if (!picture) continue;
+    picture.hidden = true;
+    picture.querySelector('img').loading = 'eager';
+    stage.append(picture);
+  }
   stage.classList.add('is-ready');
+  scene = mountGarden(canvas, stops, style, selected, (index) => select(index, false), showThought);
+  canvas.tabIndex = 0;
   root.querySelector('.garden-instructions').hidden = false;
 } catch (error) {
   usePoster();

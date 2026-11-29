@@ -31,7 +31,15 @@ layout: default
       {% for stop in site.data.garden.stops %}{% assign story = stop[language] %}
         <article class="garden-entry" id="stop-{{ stop.year }}">
           <div class="garden-dateline"><span class="garden-year">{{ stop.year }}</span><p>{{ story.place }}</p></div>
-          <div class="garden-memory"><h2>{{ story.title }}</h2><p>{{ story.story }}</p><a href="{{ stop.url | prepend: prefix | relative_url }}">{{ story.link }} <span aria-hidden="true">↗</span></a></div>
+          <div class="garden-memory">
+            {% if stop.photo %}
+              <figure class="garden-picture" data-photo="{{ stop.photo }}">
+                <img src="{{ stop.photo | prepend: '/assets/garden/thoughts/' | append: '.webp' | relative_url }}" alt="{{ story.alt | escape }}" loading="lazy">
+                <figcaption>{{ story.robot }}</figcaption>
+              </figure>
+            {% endif %}
+            <h2>{{ story.title }}</h2><p>{{ story.story }}</p><a href="{{ stop.url | prepend: prefix | relative_url }}">{{ story.link }} <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       {% endfor %}
     </div>
@@ -50,6 +58,7 @@ layout: default
       {% include sidebar.html %}
       <div class="page__content">{{ content }}</div>
     </div>
+    <a href="{{ '/assets/garden/thoughts/CREDITS.txt' | relative_url }}">{{ copy.photo_credits }}</a>
   </details>
 </main>
 <script type="module" src="{{ '/assets/garden/garden.js' | relative_url }}"></script>

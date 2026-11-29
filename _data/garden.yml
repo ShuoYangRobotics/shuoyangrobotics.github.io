@@ -10,6 +10,7 @@ en:
   design: Garden style
   styles: {moon: Blue Hour, silver: Silver Garden, blueprint: Blueprint}
   details: Biography & robot gallery
+  photo_credits: Garden photo credits
   previous: Previous stop
   next: Next stop
 zh:
@@ -23,6 +24,7 @@ zh:
   design: 花园风格
   styles: {moon: 蓝调时刻, silver: 银色庭园, blueprint: 工程蓝图}
   details: 个人简介与机器人影像
+  photo_credits: 花园图片来源
   previous: 上一站
   next: 下一站
 stops:
@@ -41,56 +43,76 @@ stops:
       link: 教育与早期经历
     url: /cv/
   - year: 2013
+    photo: phantom
     x: -2.5
     z: 0.35
     en:
+      robot: DJI Phantom
+      alt: White four-rotor drone with red stripes and a camera beneath its body.
       place: Shenzhen · DJI
       title: Learning to fly.
       story: I wrote flight-control software for Inspire and Phantom, then helped students build their own robots through RoboMaster.
       link: My work at DJI
     zh:
+      robot: 大疆 Phantom
+      alt: 白色四旋翼无人机，机臂上有红色条纹，机身下方装着相机。
       place: 深圳 · 大疆
       title: 让飞行器飞起来。
       story: 我为 Inspire 和 Phantom 编写飞控软件，后来又通过 RoboMaster 帮助学生造自己的机器人。
       link: 我在大疆的工作
     url: /cv/
   - year: 2018
+    photo: a1
     x: -0.1
     z: 0.78
     en:
+      robot: Unitree A1
+      alt: Black research quadruped in the lab with a computer on its back and sensors at the front.
       place: Pittsburgh · Carnegie Mellon
       title: Finding a foothold.
       story: How does a walking robot know where its feet are? During my PhD, I tested ways to answer that on real hardware.
       link: Explore my research
     zh:
+      robot: 宇树 A1
+      alt: 实验室里的黑色四足机器人，背上装有计算机，前方带有传感器。
       place: 匹兹堡 · 卡内基梅隆大学
       title: 让机器人知道脚在哪里。
       story: 机器人走路时，怎么知道自己的脚在哪里？读博时，我用真机研究这个问题。
       link: 浏览研究论文
     url: /publications/
   - year: 2023
+    photo: optimus
     x: 2.0
     z: -0.25
     en:
+      robot: Tesla Optimus
+      alt: Humanoid with a glossy black head, silver torso and exposed arm joints.
       place: California · Tesla
       title: From four legs to two.
       story: On Tesla’s Optimus team, I worked on the control and state estimation that help a humanoid balance.
       link: Read the story
     zh:
+      robot: 特斯拉 Optimus
+      alt: 人形机器人有着亮黑色的头部、银色躯干和外露的手臂关节。
       place: 加利福尼亚 · 特斯拉
       title: 从四条腿到两条腿。
       story: 在特斯拉 Optimus 团队，我研究怎样用控制与状态估计，让人形机器人站稳。
       link: 阅读这段经历
     url: /posts/2025/12/memory-model-robot/
   - year: 2025
+    photo: beni
     x: 4.35
     z: -1.25
     en:
+      robot: Mondo Beni
+      alt: A small wheeled camera robot with two round eyes and red ears on a clay court.
       place: Palo Alto & Shenzhen · Mondo Robotics
       title: A robot for my son.
       story: I co-founded Mondo Robotics with a friend from DJI. A promise to my son grew into Beni, our camera robot.
       link: Meet Beni
     zh:
+      robot: 妙动 Beni
+      alt: 红土球场上的轮式相机机器人，有一双圆眼睛和两只红色耳朵。
       place: 帕洛阿尔托与深圳 · 妙动科技
       title: 给儿子造一个机器人。
       story: 我和大疆的老友创办了妙动科技。给儿子造一个伙伴的约定，后来成了相机机器人 Beni。

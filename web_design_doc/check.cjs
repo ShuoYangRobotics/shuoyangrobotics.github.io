@@ -3,6 +3,15 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const origin = process.env.GARDEN_ORIGIN || 'http://127.0.0.1:4173';
 const ready = (page) => page.locator('.garden-stage.is-ready').waitFor();
+const thoughtPhotos = { 2012: null, 2013: 'phantom', 2018: 'a1', 2023: 'optimus', 2025: 'beni' };
+async function checkThought(page, year) {
+  await page.waitForFunction((photo) => {
+    const visible = document.querySelectorAll('.garden-stage > .garden-picture:not([hidden])');
+    if (!photo) return visible.length === 0;
+    const img = visible[0]?.querySelector('img');
+    return visible.length === 1 && visible[0].dataset.photo === photo && img.naturalWidth > 0;
+  }, thoughtPhotos[year]);
+}
 const isStop = (page, stop) =>
   page.waitForFunction(
     (value) =>
@@ -53,6 +62,7 @@ async function check() {
     await page.goto(origin, { waitUntil: 'domcontentloaded' });
     await ready(page);
     await isStop(page, '2012');
+    await checkThought(page, '2012');
     assert.equal(await page.locator('body').getAttribute('data-style'), 'moon');
     await page.evaluate(() => document.fonts.ready);
     assert(
@@ -73,6 +83,9 @@ async function check() {
     await page.keyboard.down('ArrowRight');
     await isStop(page, '2013');
     await page.keyboard.up('ArrowRight');
+    await checkThought(page, '2013');
+    await page.mouse.click(approach.x, approach.y);
+    await checkThought(page, '2012'); // back outside the station radius
     const tesla = await page
       .locator('[data-stop="3"]')
       .evaluate((a) => [Number(a.dataset.x), Number(a.dataset.z)]);
@@ -99,7 +112,9 @@ async function check() {
       await ready(page);
       for (const link of await page.locator('[data-stop]').all()) {
         await link.click();
-        await isStop(page, (await link.innerText()).trim());
+        const year = (await link.innerText()).trim();
+        await isStop(page, year);
+        await checkThought(page, year);
         const href = await page.locator('.garden-entry:visible .garden-memory a').getAttribute('href');
         assert(href.startsWith(edition) && href.length > edition.length);
         assert.equal((await page.request.get(origin + href)).status(), 200);
@@ -144,12 +159,17 @@ async function check() {
     const target = await pointOnGround(touch, ...dji);
     await touch.touchscreen.tap(target.x, target.y);
     await isStop(touch, '2013');
+    await checkThought(touch, '2013');
+    await touch.locator('[data-stop="4"]').click();
+    await touch.locator('.garden-stage').scrollIntoViewIfNeeded();
+    await checkThought(touch, '2025');
     await touch.close();
     const fallback = await newBrowserPage(browser);
     await fallback.route('**/scene.js', (r) => r.abort());
     await fallback.goto(origin + '/?style=blueprint#stop-2018');
     await fallback.waitForFunction(() => document.querySelector('canvas').hidden);
     await isStop(fallback, '2018');
+    assert(await fallback.locator('.garden-entry:visible [data-photo="a1"]').isVisible());
     assert(
       await fallback.locator('.garden-poster').evaluate(async (img) => {
         await img.decode();
@@ -173,6 +193,7 @@ async function check() {
     assert.equal(await plain.locator('body').getAttribute('data-style'), 'moon');
     assert((await plain.locator('.garden-poster').getAttribute('src')).endsWith('moon.webp'));
     assert.equal(await plain.locator('.garden-entry:visible').count(), 5);
+    assert.equal(await plain.locator('.garden-entry .garden-picture:visible').count(), 4);
     await plain.locator('[data-stop="3"]').click();
     assert.equal(new URL(plain.url()).hash, '#stop-2023');
     await plain.locator('#biography summary').click();

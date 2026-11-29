@@ -61,7 +61,7 @@
 .garden-bio-link span { display: inline-block; margin-left: .25em; }
 .garden-viewport { position: relative; min-width: 0; }
 .garden-stage {
-  position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.60;
+  position: relative; isolation: isolate; container-type: inline-size; width: 100%; aspect-ratio: 1.60;
   background-image: radial-gradient(var(--grid) .85px, transparent .9px);
   background-size: 12px 12px;
   border-radius: 5%;
@@ -72,6 +72,41 @@
 .garden-canvas { opacity: 0; pointer-events: none; cursor: crosshair; touch-action: pan-y; }
 .garden-stage.is-ready .garden-canvas { opacity: 1; pointer-events: auto; }
 .garden-stage.is-ready .garden-poster { visibility: hidden; }
+.garden-picture {
+  display: grid; grid-template: minmax(0,1fr) auto / minmax(0,1fr); gap: 2px;
+  align-items: stretch; justify-content: stretch;
+  width: 122px; height: 112px; margin: 0; padding: 4px;
+  background: #edf4fb; border: 1px solid #a9c6e4; border-radius: 17px;
+  box-shadow: 0 4px 15px #081a3740;
+}
+.garden-picture img {
+  display: block; width: 100%; height: 100%; min-height: 0; margin: 0;
+  object-fit: cover; border-radius: 12px 12px 5px 5px;
+}
+.garden-picture[data-photo="phantom"] img { object-fit: contain; background: radial-gradient(ellipse, #eef5fa, #c6d9e9); }
+.garden-picture[data-photo="a1"] img { object-position: center 39%; }
+.garden-picture[data-photo="optimus"] img { object-position: center top; }
+.garden-picture figcaption {
+  width: 100%; padding: 0 2px 1px; margin: 0;
+  color: #172e49; font: 600 13px/1.15 var(--site-font); text-align: center;
+}
+.garden-memory .garden-picture { float: right; margin: 0 0 8px 14px; }
+.garden-stage > .garden-picture {
+  --w: clamp(90px, 18cqw, 148px);
+  --h: clamp(79px, 16.5cqw, 134px);
+  position: absolute; z-index: 2; width: var(--w); height: var(--h); pointer-events: none;
+  left: clamp(3px, calc(var(--head-x) + 13px), calc(100% - var(--w) - 3px));
+  bottom: clamp(3px, calc(100% - var(--head-y) + 12px), calc(100% - var(--h) - 3px));
+}
+.garden-stage > .garden-picture[data-photo="a1"] { --w: clamp(80px, 14cqw, 116px); }
+.garden-stage > .thought-left { left: clamp(3px, calc(var(--head-x) - var(--w) - 13px), calc(100% - var(--w) - 3px)); }
+.garden-stage > .garden-picture::before, .garden-stage > .garden-picture::after {
+  content: ""; position: absolute; bottom: -7px; left: 0; width: 8px; height: 8px;
+  border-radius: 50%; background: #edf4fb; border: 1px solid #a9c6e4;
+}
+.garden-stage > .garden-picture::after { bottom: -12px; left: -7px; width: 4px; height: 4px; }
+.garden-stage > .thought-left::before { left: auto; right: 0; }
+.garden-stage > .thought-left::after { left: auto; right: -7px; }
 .garden-instructions { color: var(--muted); text-align: center; margin: -4px 0 9px; font-size: 13px; line-height: 1.5; }
 .garden-instructions span { color: var(--accent); font-size: 1.4em; }
 .garden-home :is(a, button, summary, canvas):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
