@@ -1,8 +1,8 @@
 # The robot garden
 
-Three playable studies for Shuo Yang’s English and Chinese homepages. Each puts a small, original quadruped on a garden path. Walking up to a year brings up a short first-person story and a link into the existing site. Silver Garden is the starting design.
+Blue Hour opens Shuo Yang’s English and Chinese homepages. A silver humanoid with a dark visor walks between five career milestones in a moonlit garden. Approaching a year opens its story. Silver Garden and Blueprint are available from the style controls.
 
-![Three views of the same garden in silver, midnight blue, and blueprint blue](previews/comparison.jpg)
+![Three views of the humanoid in the midnight blue, silver, and blueprint gardens](previews/comparison.jpg)
 
 ## What translates from Nature Will
 
@@ -30,7 +30,7 @@ Each style has a full-resolution desktop capture. The phone capture shows how th
 | 2023 | Tesla, California | Taking control and estimation to the two-legged Optimus |
 | 2025 | Mondo Robotics | Founding the company and the family promise that became Beni |
 
-The route follows dates from the existing CV. The last marker uses the founding year and looks ahead to Beni. The garden quadruped is a fictional guide. Story copy, destinations and the five ground coordinates live together in the bilingual data file. [CV](../_pages/cv.md) · [Original biography](../_pages/about.md) · [Garden data](../_data/garden.yml)
+The route follows dates from the existing CV. The last marker uses the founding year and looks ahead to Beni. The humanoid is an original guide. Its feet alternate between planting and swinging, and its arms counterbalance each step. Story copy, destinations and the five ground coordinates live together in the bilingual data file. [CV](../_pages/cv.md) · [Original biography](../_pages/about.md) · [Garden data](../_data/garden.yml)
 
 - Click or tap open ground to walk there. Focus the garden and use the arrows or W, A, S and D to steer. Walking near a station opens its story.
 - Select a ground marker, year in the rail, or previous/next control to visit a station directly. The ground path stays in view as the robot travels.

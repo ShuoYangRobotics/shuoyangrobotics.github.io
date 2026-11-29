@@ -1,15 +1,16 @@
+default_style: moon
 en:
   eyebrow: Shuo Yang · Interactive biography
   heading: The robot
   emphasis: garden.
-  intro: I build robots that fly, balance, and walk. Drive a little quadruped through the places that shaped my work.
+  intro: I build robots that fly, balance, and walk. Guide a humanoid through the garden to explore the places that shaped my work.
   explore: Explore my story
   bio: Full biography
   controls: Click the ground to walk, or focus the garden and use the arrow keys.
-  scene: Robot garden. Use arrow keys or W, A, S, D to walk. Select a year below to visit a stop directly.
+  scene: A silver humanoid in a robot garden. Use arrow keys or W, A, S, D to walk. Select a year below to visit a stop directly.
   stops: Career timeline
   design: Garden style
-  styles: [Silver Garden, Blue Hour, Blueprint]
+  styles: {moon: Blue Hour, silver: Silver Garden, blueprint: Blueprint}
   details: Background, research & robot gallery
   previous: Previous stop
   next: Next stop
@@ -17,14 +18,14 @@ zh:
   eyebrow: Shuo Yang · 互动自传
   heading: 机器人
   emphasis: 花园。
-  intro: 我做过飞行、平衡和行走的机器人。带着这只小四足机器人逛逛花园，看看一路上影响我的地方。
+  intro: 我做过飞行、平衡和行走的机器人。带着这台人形机器人逛逛花园，看看一路上影响我的地方。
   explore: 探索我的故事
   bio: 完整简介
   controls: 点击地面行走，或选中花园后用方向键移动。
-  scene: 机器人花园。使用方向键或 W、A、S、D 行走，也可在时间线上直接选择年份。
+  scene: 花园里有一台银色人形机器人。使用方向键或 W、A、S、D 行走，也可在时间线上直接选择年份。
   stops: 职业时间线
   design: 花园风格
-  styles: [银色庭园, 蓝调时刻, 工程蓝图]
+  styles: {moon: 蓝调时刻, silver: 银色庭园, blueprint: 工程蓝图}
   details: 个人背景、研究与机器人影像
   previous: 上一站
   next: 下一站

@@ -507,70 +507,132 @@ function makeTerrain(scene, style, stops) {
   return { group, stopRings };
 }
 
-function makeRobot() {
-  const robot = new THREE.Group(),
-    body = new THREE.Group();
-  robot.add(body);
-  const shell = new THREE.MeshStandardMaterial({ color: 0xe1edf8, metalness: 0.72, roughness: 0.24 });
-  const joints = new THREE.MeshStandardMaterial({ color: 0x21364a, metalness: 0.48, roughness: 0.36 });
-  const blue = new THREE.MeshStandardMaterial({ color: 0x2259ba, metalness: 0.42, roughness: 0.28 });
-  const lens = new THREE.MeshStandardMaterial({ color: 0x101c30, metalness: 0.55, roughness: 0.12 });
-  const eye = new THREE.MeshBasicMaterial({ color: 0x93efff });
-  function part(parent, g, m, x, y, z) {
-    const o = new THREE.Mesh(g, m);
-    o.position.set(x, y, z);
-    parent.add(o);
-    return o;
+function makeHumanoid() {
+  const robot = new THREE.Group();
+  const shell = new THREE.MeshStandardMaterial({ color: 0xe9f3fd, metalness: 0.52, roughness: 0.29 });
+  const joints = new THREE.MeshStandardMaterial({ color: 0x192a40, metalness: 0.48, roughness: 0.36 });
+  const cobalt = new THREE.MeshStandardMaterial({ color: 0x2156b1, metalness: 0.46, roughness: 0.28 });
+  const glass = new THREE.MeshStandardMaterial({
+    color: 0x071321,
+    metalness: 0.25,
+    roughness: 0.2,
+    envMapIntensity: 0.4
+  });
+  const light = new THREE.MeshBasicMaterial({ color: 0x91edff });
+  const sphere = new THREE.SphereGeometry(1, 24, 16);
+
+  function pivot(parent, x, y, z) {
+    const joint = new THREE.Group();
+    joint.position.set(x, y, z);
+    parent.add(joint);
+    return joint;
   }
-  function panel(parent, w, h, d, m, x, y, z, r = 0.07) {
-    return part(parent, roundedSlab(w, d, h, r, 0.018), m, x, y - h / 2, z);
+  function part(parent, geometry, material, x, y, z) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
   }
-  function ball(parent, m, x, y, z, rx, ry, rz) {
-    const o = part(parent, new THREE.SphereGeometry(1, 16, 10), m, x, y, z);
-    o.scale.set(rx, ry, rz);
-    return o;
+  function oval(parent, material, x, y, z, depth, height, width) {
+    const mesh = part(parent, sphere, material, x, y, z);
+    mesh.scale.set(depth, height, width);
+    return mesh;
   }
-  panel(body, 1.03, 0.28, 0.51, shell, 0, 0.79, 0, 0.13);
-  panel(body, 0.83, 0.14, 0.47, joints, -0.02, 0.63, 0, 0.1);
-  panel(body, 0.65, 0.047, 0.38, blue, -0.08, 0.954, 0, 0.07);
-  for (let i = 0; i < 4; i++) panel(body, 0.035, 0.023, 0.23, joints, -0.32 + i * 0.089, 0.99, 0, 0.012);
-  panel(body, 0.35, 0.34, 0.44, shell, 0.54, 0.85, 0, 0.09);
-  panel(body, 0.065, 0.215, 0.39, lens, 0.73, 0.87, 0, 0.034);
+
+  // The local +X axis faces forward. Silver shells frame the darker rotary joints.
+  const pelvis = pivot(robot, 0, 1, 0);
+  oval(pelvis, joints, 0, 0.025, 0, 0.155, 0.16, 0.22);
+  oval(pelvis, shell, -0.025, 0.065, 0, 0.164, 0.095, 0.24);
+  const chest = pivot(pelvis, 0, 0.14, 0);
+  oval(chest, joints, 0, 0.07, 0, 0.125, 0.16, 0.157);
+  const breastplate = new THREE.LatheGeometry(
+    [
+      [0, 0.09],
+      [0.15, 0.1],
+      [0.21, 0.16],
+      [0.285, 0.32],
+      [0.285, 0.39],
+      [0.2, 0.46],
+      [0.1, 0.49],
+      [0, 0.49]
+    ].map(([radius, height]) => new THREE.Vector2(radius, height)),
+    32
+  );
+  part(chest, breastplate, shell, 0.008, 0, 0).scale.x = 0.66;
+  oval(chest, cobalt, 0.182, 0.34, 0, 0.016, 0.053, 0.135);
+  oval(chest, light, 0.198, 0.35, 0, 0.006, 0.009, 0.074);
+  oval(chest, joints, 0, 0.51, 0, 0.078, 0.082, 0.092);
+
+  const head = pivot(chest, 0.014, 0.72, 0);
+  oval(head, shell, 0, 0, 0, 0.198, 0.201, 0.189);
+  function visor(material, halfAngle, latitude, height, clearance) {
+    const band = new THREE.SphereGeometry(1, 32, 9, Math.PI - halfAngle, 2 * halfAngle, latitude, height);
+    part(head, band, material, 0, 0, 0).scale.set(0.198 + clearance, 0.201 + clearance, 0.189 + clearance);
+  }
+  visor(glass, 1.47, 1.02, 0.96, 0.006);
+  visor(light, 0.91, 1.41, 0.125, 0.009);
+
+  const thigh = 0.46,
+    shin = 0.47;
+  const limbs = [];
   for (const side of [-1, 1]) {
-    ball(body, eye, 0.769, 0.9, side * 0.104, 0.013, 0.042, 0.035);
-    ball(body, blue, 0.54, 0.89, side * 0.228, 0.064, 0.064, 0.019);
-    for (let i = 0; i < 3; i++)
-      panel(body, 0.045, 0.05, 0.015, joints, -0.2 + i * 0.1, 0.795, side * 0.277, 0.009);
+    oval(head, cobalt, -0.016, -0.012, side * 0.182, 0.067, 0.076, 0.025);
+    const shoulder = pivot(chest, -0.006, 0.373, side * 0.322);
+    shoulder.rotation.x = -side * 0.14;
+    oval(shoulder, joints, 0, 0, 0, 0.097, 0.093, 0.096);
+    oval(shoulder, shell, 0, -0.013, side * 0.036, 0.109, 0.118, 0.091);
+    oval(shoulder, cobalt, 0, -0.143, 0, 0.067, 0.124, 0.066);
+    const elbow = pivot(shoulder, 0, -0.26, 0);
+    oval(elbow, joints, 0, 0, 0, 0.059, 0.06, 0.069);
+    oval(elbow, shell, 0.008, -0.129, 0, 0.074, 0.125, 0.067);
+    oval(elbow, joints, 0.014, -0.255, 0, 0.045, 0.049, 0.047);
+    oval(elbow, shell, 0.018, -0.316, 0, 0.058, 0.079, 0.047);
+    oval(elbow, joints, 0.063, -0.317, -side * 0.027, 0.027, 0.052, 0.024);
+
+    const hip = pivot(pelvis, 0, 0, side * 0.154);
+    oval(hip, joints, 0, 0, 0, 0.11, 0.11, 0.105);
+    oval(hip, shell, 0, -0.214, 0, 0.117, 0.212, 0.103);
+    const knee = pivot(hip, 0, -thigh, 0);
+    oval(knee, joints, 0, 0, 0, 0.087, 0.084, 0.099);
+    oval(knee, cobalt, 0.059, 0, 0, 0.055, 0.075, 0.087);
+    oval(knee, shell, -0.004, -0.223, 0, 0.084, 0.207, 0.084);
+    const ankle = pivot(knee, 0, -shin, 0);
+    oval(ankle, joints, 0, 0, 0, 0.063, 0.059, 0.068);
+    part(ankle, roundedSlab(0.276, 0.153, 0.028, 0.052, 0.008), joints, 0.055, -0.094, 0);
+    oval(ankle, shell, 0.052, -0.048, 0, 0.137, 0.054, 0.077);
+    limbs.push({ side, shoulder, elbow, hip, knee, ankle });
   }
-  part(body, new THREE.CylinderGeometry(0.011, 0.019, 0.19, 7), joints, 0.28, 1.08, -0.16);
-  ball(body, eye, 0.28, 1.183, -0.16, 0.029, 0.029, 0.029);
-  const legs = [];
-  for (const front of [-1, 1])
-    for (const side of [-1, 1]) {
-      const hip = new THREE.Group();
-      body.add(hip);
-      hip.position.set(front * 0.36, 0.67, side * 0.245);
-      ball(hip, blue, 0, 0, side * 0.025, 0.111, 0.11, 0.095);
-      panel(hip, 0.124, 0.345, 0.11, shell, 0, -0.165, side * 0.064, 0.03);
-      const knee = new THREE.Group();
-      hip.add(knee);
-      knee.position.set(0, -0.34, side * 0.061);
-      ball(knee, joints, 0, 0, 0, 0.087, 0.085, 0.074);
-      panel(knee, 0.09, 0.32, 0.084, shell, 0, -0.157, 0, 0.024);
-      ball(knee, joints, 0.015, -0.33, 0, 0.098, 0.052, 0.071);
-      legs.push({ hip, knee, phase: front === side ? 0 : Math.PI });
+
+  robot.scale.setScalar(1.25);
+  // Each foot stays level and planted through the support half of its stride.
+  // Solve the two leg angles from the desired ankle position during the swing.
+  const reach = 0.32;
+  const lerp = THREE.MathUtils.lerp;
+  function pose(distance, strideWeight) {
+    const cycle = distance / (4 * reach * robot.scale.x);
+    const wave = Math.sin(TAU * cycle);
+    pelvis.position.y = lerp(1.01, 0.968 + 0.022 * wave * wave, strideWeight);
+    chest.rotation.y = lerp(0.07, 0.105 * wave, strideWeight);
+    chest.rotation.x = -0.047 * wave * strideWeight;
+    head.rotation.y = -0.65 * chest.rotation.y;
+    for (const { side, shoulder, elbow, hip, knee, ankle } of limbs) {
+      const t = (cycle + (side === 1 ? 0 : 0.5)) % 1;
+      const swing = Math.max(0, 2 * t - 1);
+      const strideX = t < 0.5 ? reach * (1 - 4 * t) : -reach * Math.cos(Math.PI * swing);
+      const footX = lerp(side * 0.058, strideX, strideWeight);
+      const lift = 0.146 * Math.sin(Math.PI * swing) ** 2 * strideWeight;
+      const drop = pelvis.position.y - 0.102 - lift;
+      const span = Math.hypot(footX, drop);
+      hip.rotation.z =
+        Math.atan2(footX, drop) + Math.acos((thigh * thigh + span * span - shin * shin) / (2 * thigh * span));
+      knee.rotation.z = -Math.acos((span * span - thigh * thigh - shin * shin) / (2 * thigh * shin));
+      ankle.rotation.z = -hip.rotation.z - knee.rotation.z;
+      shoulder.rotation.z = lerp(-0.06 - side * 0.075, -0.4 * Math.cos(TAU * t), strideWeight);
+      elbow.rotation.z = lerp(0.24, 0.29 + 0.16 * Math.sin(TAU * t), strideWeight);
     }
-  robot.scale.setScalar(1.34);
-  const footfall = (phase, walking) => {
-    for (const leg of legs) {
-      const wave = walking ? Math.sin(phase + leg.phase) : 0;
-      leg.hip.rotation.z = 0.34 + wave * 0.39;
-      leg.knee.rotation.z = -0.78 + (walking ? Math.max(0, -wave) * 0.54 : 0);
-    }
-    body.position.y = walking ? 0.022 * Math.sin(phase * 2) : 0;
-  };
-  footfall(0, false);
-  return { robot, footfall };
+  }
+  pose(0, 0);
+  return { robot, pose };
 }
 
 function disposeTree(group) {
@@ -619,9 +681,9 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
   rim.position.set(3, 7, -6);
   scene.add(rim);
   let terrain = makeTerrain(scene, style, stops);
-  const { robot, footfall } = makeRobot();
+  const { robot, pose } = makeHumanoid();
   scene.add(robot);
-  robot.rotation.y = -0.52;
+  robot.rotation.y = -0.85;
   robot.position.set(stops[initialIndex].x, 0.16, stops[initialIndex].z);
   const shadowTex = canvasTexture(96, 96, (g, w, h) => {
     const r = g.createRadialGradient(w / 2, h / 2, 1, w / 2, h / 2, w / 2);
@@ -632,7 +694,7 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
     g.fillRect(0, 0, w, h);
   });
   const contact = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.2, 1.4).rotateX(-Math.PI / 2),
+    new THREE.PlaneGeometry(1.35, 1.45).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
   );
   scene.add(contact);
@@ -649,7 +711,8 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
     scripted = false,
     frame = 0,
     last = 0,
-    phase = 0,
+    distanceWalked = 0,
+    strideWeight = 0,
     active = true;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   function draw() {
@@ -692,7 +755,8 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
       end = stops[index];
     if (instant || reduced.matches) {
       robot.position.set(end.x, 0.16, end.z);
-      footfall(0, false);
+      strideWeight = 0;
+      pose(0, 0);
       highlight(index);
       return;
     }
@@ -729,9 +793,11 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
         movement.set(0, 0, 0);
       }
     }
-    const walking = movement.lengthSq() > 0.00001;
+    let walking = movement.lengthSq() > 0.00001;
     if (walking) {
-      const step = keys.size ? dt * 3.25 : Math.min(movement.length(), dt * (scripted ? 4.2 : 3.7));
+      const step = keys.size ? dt * 2.35 : Math.min(movement.length(), dt * (scripted ? 2.8 : 2.5));
+      const lastX = robot.position.x,
+        lastZ = robot.position.z;
       movement.normalize();
       robot.position.addScaledVector(movement, step);
       robot.position.x = THREE.MathUtils.clamp(robot.position.x, -5.94, 5.94);
@@ -739,7 +805,9 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
       const angle = Math.atan2(-movement.z, movement.x);
       const turn = Math.atan2(Math.sin(angle - robot.rotation.y), Math.cos(angle - robot.rotation.y));
       robot.rotation.y += turn * Math.min(1, dt * 13);
-      phase += dt * 14;
+      const travel = Math.hypot(robot.position.x - lastX, robot.position.z - lastZ);
+      distanceWalked += travel;
+      walking = travel > 0.00001;
     }
     if (!scripted) {
       stops.forEach((s, i) => {
@@ -749,9 +817,10 @@ export function mountGarden(canvas, stops, style, initialIndex, onArrive) {
         }
       });
     }
-    footfall(phase, walking && !reduced.matches);
+    strideWeight = reduced.matches ? 0 : THREE.MathUtils.clamp(strideWeight + (walking ? 1 : -1) * dt * 7, 0, 1);
+    pose(distanceWalked, strideWeight);
     draw();
-    if (queue.length || keys.size) frame = requestAnimationFrame(tick);
+    if (queue.length || keys.size || strideWeight > 0) frame = requestAnimationFrame(tick);
   }
   function wake() {
     if (!frame && active && !document.hidden) {

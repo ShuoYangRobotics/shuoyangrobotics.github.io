@@ -40,7 +40,7 @@ async function main() {
       await isolate.evaluate((el) => el.remove());
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(origin + '/zh/?style=silver', { waitUntil: 'domcontentloaded' });
+    await page.goto(origin + '/zh/', { waitUntil: 'domcontentloaded' });
     await page.locator('.garden-stage.is-ready').waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(350);
@@ -48,8 +48,8 @@ async function main() {
     const sheet = await browser.newPage({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 1 });
     const strips = [];
     for (const [file, title] of [
-      ['silver', 'Silver Garden'],
       ['moon', 'Blue Hour'],
+      ['silver', 'Silver Garden'],
       ['blueprint', 'Blueprint']
     ]) {
       const jpeg = await readFile(path.join(preview, file + '.jpg'));

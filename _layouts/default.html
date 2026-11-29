@@ -14,7 +14,7 @@ layout: compress
     {% endif %}
   </head>
 
-  <body{% if page.layout == 'garden' %} class="garden-home"{% endif %}>
+  <body{% if page.layout == 'garden' %} class="garden-home" data-style="{{ site.data.garden.default_style }}"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

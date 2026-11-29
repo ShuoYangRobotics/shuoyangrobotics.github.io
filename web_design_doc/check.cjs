@@ -19,7 +19,7 @@ function newBrowserPage(browser, options = {}) {
 async function pointOnGround(page, x, z) {
   return page.evaluate(
     async ([x, z]) => {
-      // Project a known point in the Silver Garden to a real pointer position.
+      // Project a known point in Blue Hour to a real pointer position.
       const { OrthographicCamera, Vector3 } = await import('/assets/garden/three.module.min.js');
       const rect = document.querySelector('.garden-canvas').getBoundingClientRect();
       const aspect = rect.width / rect.height;
@@ -32,7 +32,7 @@ async function pointOnGround(page, x, z) {
         0.1,
         100
       );
-      camera.position.set(8.2, 13.76, 19.4);
+      camera.position.set(8, 9.96, 18);
       camera.lookAt(0, 0.96, 0);
       camera.updateMatrixWorld();
       const point = new Vector3(x, 0, z).project(camera);
@@ -53,15 +53,12 @@ async function check() {
     await page.goto(origin, { waitUntil: 'domcontentloaded' });
     await ready(page);
     await isStop(page, '2012');
+    assert.equal(await page.locator('body').getAttribute('data-style'), 'moon');
     const garden = page.locator('.garden-canvas');
     // Approach DJI from just outside its activation radius, then walk with the keyboard.
     const dji = await page.locator('[data-stop="1"]').evaluate((a) => [Number(a.dataset.x), Number(a.dataset.z)]);
-    const magnitude = Math.hypot(19.4, 8.2);
-    const approach = await pointOnGround(
-      page,
-      dji[0] - (1.15 * 19.4) / magnitude,
-      dji[1] + (1.15 * 8.2) / magnitude
-    );
+    const magnitude = Math.hypot(18, 8);
+    const approach = await pointOnGround(page, dji[0] - (1.15 * 18) / magnitude, dji[1] + (1.15 * 8) / magnitude);
     await page.mouse.click(approach.x, approach.y);
     await isStop(page, '2012');
     assert(await garden.evaluate((c) => c === document.activeElement));
@@ -77,7 +74,7 @@ async function check() {
     await page.locator('[data-step="1"]').click();
     await isStop(page, '2025');
     assert(await page.locator('[data-step="1"]').isDisabled());
-    for (const style of ['moon', 'blueprint', 'silver']) {
+    for (const style of ['silver', 'moon', 'blueprint']) {
       await page.locator('[data-style="' + style + '"]:is(button)').click();
       await page.waitForFunction((value) => document.body.dataset.style === value, style);
       assert.equal(new URL(page.url()).searchParams.get('style'), style);
@@ -158,6 +155,8 @@ async function check() {
     await fallback.close();
     const plain = await newBrowserPage(browser, { javaScriptEnabled: false });
     await plain.goto(origin + '/zh/');
+    assert.equal(await plain.locator('body').getAttribute('data-style'), 'moon');
+    assert((await plain.locator('.garden-poster').getAttribute('src')).endsWith('moon.webp'));
     assert.equal(await plain.locator('.garden-entry:visible').count(), 5);
     await plain.locator('[data-stop="3"]').click();
     assert.equal(new URL(plain.url()).hash, '#stop-2023');

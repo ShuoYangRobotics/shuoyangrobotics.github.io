@@ -1,5 +1,4 @@
 const root = document.querySelector('[data-garden]');
-const choices = ['silver', 'moon', 'blueprint'];
 const rail = [...root.querySelectorAll('[data-stop]')];
 const stops = rail.map((a) => ({ year: a.textContent.trim(), x: Number(a.dataset.x), z: Number(a.dataset.z) }));
 const scenes = [...root.querySelectorAll('.garden-entry')];
@@ -17,7 +16,7 @@ let selected = Math.max(
   scenes.findIndex((story) => story.id === linkedStop)
 );
 let style = params.get('style');
-if (!choices.includes(style)) style = 'silver';
+if (!buttons.some((button) => button.dataset.style === style)) style = document.body.dataset.style;
 
 function syncLanguages() {
   document.querySelectorAll('.language-switch a').forEach((link) => {
