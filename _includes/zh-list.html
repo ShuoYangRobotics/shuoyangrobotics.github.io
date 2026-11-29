@@ -10,7 +10,7 @@
   {% endif %}
   <article class="archive__item">
     <h3 class="archive__item-title"><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
-    {% if entry.venue %}<p>{{ entry.venue }} · {{ entry.date | date: "%Y" }}</p>
+    {% if entry.venue %}<p>{% if entry.venue_label %}{{ entry.venue_label }} {% endif %}{{ entry.venue }} · {{ entry.date | date: "%Y" }}</p>
     {% elsif entry.date %}<p class="page__date">{{ entry.date | date: "%Y年%-m月%-d日" }}</p>{% endif %}
     {% if entry.excerpt %}<div class="archive__item-excerpt">{{ entry.excerpt | markdownify }}</div>{% endif %}
   </article>
