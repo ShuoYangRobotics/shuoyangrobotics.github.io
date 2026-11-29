@@ -1,32 +1,28 @@
 default_style: moon
 en:
-  eyebrow: Shuo Yang · Interactive biography
   heading: The robot
   emphasis: garden.
-  intro: I build robots that fly, balance, and walk. Guide a humanoid through the garden to explore the places that shaped my work.
-  explore: Explore my story
+  intro: From drones to humanoids.
   bio: Full biography
-  controls: Click the ground to walk, or focus the garden and use the arrow keys.
+  controls: Tap to walk · Arrow keys to steer
   scene: A silver humanoid in a robot garden. Use arrow keys or W, A, S, D to walk. Select a year below to visit a stop directly.
   stops: Career timeline
   design: Garden style
   styles: {moon: Blue Hour, silver: Silver Garden, blueprint: Blueprint}
-  details: Background, research & robot gallery
+  details: Biography & robot gallery
   previous: Previous stop
   next: Next stop
 zh:
-  eyebrow: Shuo Yang · 互动自传
   heading: 机器人
   emphasis: 花园。
-  intro: 我做过飞行、平衡和行走的机器人。带着这台人形机器人逛逛花园，看看一路上影响我的地方。
-  explore: 探索我的故事
+  intro: 从无人机到人形机器人。
   bio: 完整简介
-  controls: 点击地面行走，或选中花园后用方向键移动。
+  controls: 点地面行走 · 用方向键移动
   scene: 花园里有一台银色人形机器人。使用方向键或 W、A、S、D 行走，也可在时间线上直接选择年份。
   stops: 职业时间线
   design: 花园风格
   styles: {moon: 蓝调时刻, silver: 银色庭园, blueprint: 工程蓝图}
-  details: 个人背景、研究与机器人影像
+  details: 个人简介与机器人影像
   previous: 上一站
   next: 下一站
 stops:
@@ -36,12 +32,12 @@ stops:
     en:
       place: Hong Kong · HKUST
       title: A team, a robot, a deadline.
-      story: Before I earned my computer engineering degree, I spent three years leading the HKUST Robotics Team. Building for Robocon taught me how much a robot depends on the people around it.
+      story: I spent three years leading the HKUST Robotics Team. We built robots for Robocon.
       link: Education and early work
     zh:
       place: 香港 · 香港科技大学
       title: 一支队伍，一台机器人，一场比赛。
-      story: 拿到计算机工程学位之前，我在港科大当了三年机器人队队长。备战 Robocon 的经历让我体会到，一台机器人背后离不开一群人的合作。
+      story: 在港科大，我当了三年机器人队队长，和队友一起造机器人参加 Robocon。
       link: 教育与早期经历
     url: /cv/
   - year: 2013
@@ -50,12 +46,12 @@ stops:
     en:
       place: Shenzhen · DJI
       title: Learning to fly.
-      story: I started at DJI writing flight-control software for aircraft including Inspire and Phantom. Later, through RoboMaster, I helped students build robots of their own.
+      story: I wrote flight-control software for Inspire and Phantom, then helped students build their own robots through RoboMaster.
       link: My work at DJI
     zh:
       place: 深圳 · 大疆
       title: 让飞行器飞起来。
-      story: 我在大疆从编写飞控软件做起，参与了 Inspire 和 Phantom 等无人机的开发。后来，我通过 RoboMaster 为学生创造机会，让他们也能亲手造机器人。
+      story: 我为 Inspire 和 Phantom 编写飞控软件，后来又通过 RoboMaster 帮助学生造自己的机器人。
       link: 我在大疆的工作
     url: /cv/
   - year: 2018
@@ -64,12 +60,12 @@ stops:
     en:
       place: Pittsburgh · Carnegie Mellon
       title: Finding a foothold.
-      story: At CMU I studied how a walking robot knows where its feet are. My PhD brought together state estimation, dynamics, and long hours testing ideas on real hardware.
+      story: How does a walking robot know where its feet are? During my PhD, I tested ways to answer that on real hardware.
       link: Explore my research
     zh:
       place: 匹兹堡 · 卡内基梅隆大学
       title: 让机器人知道脚在哪里。
-      story: 在卡内基梅隆，我研究行走中的机器人如何估计自己的位姿和足端位置。我的博士研究把状态估计、动力学和一次次真机实验联系在了一起。
+      story: 机器人走路时，怎么知道自己的脚在哪里？读博时，我用真机研究这个问题。
       link: 浏览研究论文
     url: /publications/
   - year: 2023
@@ -78,12 +74,12 @@ stops:
     en:
       place: California · Tesla
       title: From four legs to two.
-      story: After my doctorate I joined Tesla’s Optimus team, working on humanoid control and state estimation. Balance became a question I could test on two feet.
+      story: On Tesla’s Optimus team, I worked on the control and state estimation that help a humanoid balance.
       link: Read the story
     zh:
       place: 加利福尼亚 · 特斯拉
       title: 从四条腿到两条腿。
-      story: 博士毕业后，我加入特斯拉 Optimus 团队，负责人形机器人的控制与状态估计。我开始在双足机器人身上验证有关平衡的想法。
+      story: 在特斯拉 Optimus 团队，我研究怎样用控制与状态估计，让人形机器人站稳。
       link: 阅读这段经历
     url: /posts/2025/12/memory-model-robot/
   - year: 2025
@@ -92,11 +88,11 @@ stops:
     en:
       place: Palo Alto & Shenzhen · Mondo Robotics
       title: A robot for my son.
-      story: I co-founded Mondo Robotics with an old friend from DJI. A promise to build my son a robot companion eventually became Beni, a little camera robot made for everyday adventures.
+      story: I co-founded Mondo Robotics with a friend from DJI. A promise to my son grew into Beni, our camera robot.
       link: Meet Beni
     zh:
       place: 帕洛阿尔托与深圳 · 妙动科技
       title: 给儿子造一个机器人。
-      story: 我和在大疆共事多年的朋友创办了妙动科技。我曾答应给儿子做一个机器人伙伴。后来，这个承诺变成了 Beni，一台能陪家人出门探险的小相机机器人。
+      story: 我和大疆的老友创办了妙动科技。给儿子造一个伙伴的约定，后来成了相机机器人 Beni。
       link: 认识 Beni
     url: /posts/2026/07/meet-beni/

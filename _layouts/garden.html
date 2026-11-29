@@ -8,13 +8,9 @@ layout: default
 <main id="main" class="robot-garden" data-garden>
   <section class="garden-hero" aria-labelledby="garden-title">
     <div class="garden-intro">
-      <p class="garden-kicker">{{ copy.eyebrow }}</p>
       <h1 id="garden-title">{{ copy.heading }} <em>{{ copy.emphasis }}</em></h1>
       <p class="garden-deck">{{ copy.intro }}</p>
-      <div class="garden-actions">
-        <a class="garden-primary" href="#garden-story">{{ copy.explore }} <span aria-hidden="true">↘</span></a>
-        <a href="#biography" class="garden-bio-link">{{ copy.bio }}</a>
-      </div>
+      <a href="#biography" class="garden-bio-link">{{ copy.bio }} <span aria-hidden="true">↘</span></a>
     </div>
     <div class="garden-viewport">
       <div class="garden-stage">
@@ -45,8 +41,7 @@ layout: default
     </div>
   </section>
 
-  <div class="garden-studies" hidden>
-    <span>{{ copy.design }}</span>
+  <div class="garden-studies" role="group" aria-label="{{ copy.design }}" hidden>
     {% for theme in copy.styles %}<button type="button" data-style="{{ theme[0] }}">{{ theme[1] }}</button>{% endfor %}
   </div>
   <details id="biography" class="garden-biography">

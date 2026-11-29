@@ -2,6 +2,8 @@
 
 Blue Hour opens Shuo Yang’s English and Chinese homepages. A silver humanoid with a dark visor walks between five career milestones in a moonlit garden. Approaching a year opens its story. Silver Garden and Blueprint are available from the style controls.
 
+The opening pairs the garden title with a single line about Shuo’s work and a biography link. Across both editions, midnight blue and silver carry through the navigation, archive lists, articles and footer. The site serves Source Sans 3 locally for Latin text and uses native Chinese sans-serif faces, including PingFang SC and Microsoft YaHei. Article columns have a maximum line length for extended reading. [Publications preview](previews/publications-en.jpg) · [Chinese essay preview](previews/essay-zh.jpg)
+
 ![Three views of the humanoid in the midnight blue, silver, and blueprint gardens](previews/comparison.jpg)
 
 ## What translates from Nature Will
@@ -48,6 +50,8 @@ PAGES_REPO_NWO=ShuoYangRobotics/shuoyangrobotics.github.io bundle exec jekyll se
 ```
 
 The following commands run the interaction checks and regenerate the desktop, mobile and comparison screenshots. The capture tool also exports the WebP posters used for the first paint and the static fallback. The tools use Playwright Core, a local Chrome installation and the `cwebp` command. Set `CHROME_PATH` for a custom Chrome executable or `GARDEN_ORIGIN` for a different preview address.
+
+For changes to copy, fonts or page styles, pass `--screens-only` to refresh the screenshots while keeping the existing scene posters.
 
 ```sh
 garden_tools="$(mktemp -d)"

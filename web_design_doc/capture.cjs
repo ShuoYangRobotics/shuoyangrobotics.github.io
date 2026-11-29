@@ -26,6 +26,7 @@ async function main() {
       await page.locator('.garden-poster').evaluate((img) => img.decode().catch(() => {}));
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(preview, style + '.jpg'), type: 'jpeg', quality: 89 });
+      if (process.argv.includes('--screens-only')) continue;
       // Photograph the same live geometry for the first paint and WebGL fallback.
       const isolate = await page.addStyleTag({
         content:
@@ -38,6 +39,14 @@ async function main() {
       await page.locator('.garden-canvas').screenshot({ path: png, omitBackground: true });
       execFileSync('cwebp', ['-quiet', '-q', '87', png, '-o', path.join(assets, style + '.webp')]);
       await isolate.evaluate((el) => el.remove());
+    }
+    for (const [route, filename] of [
+      ['/publications/', 'publications-en.jpg'],
+      ['/zh/posts/2026/11/our-advantage-is-that-we-die/', 'essay-zh.jpg']
+    ]) {
+      await page.goto(origin + route, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(preview, filename), type: 'jpeg', quality: 89 });
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(origin + '/zh/', { waitUntil: 'domcontentloaded' });

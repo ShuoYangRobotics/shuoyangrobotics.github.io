@@ -80,7 +80,7 @@ select {
   padding: 0.25em;
   margin-bottom: 0.5em;
   color: $text-color;
-  background-color: #fff;
+  background-color: $lighter-gray;
   border: 1px solid mix(#fff, #000, 80%);
   border-radius: $border-radius;
   box-shadow: $box-shadow;
@@ -151,7 +151,7 @@ input[type="file"] {
 
 select {
   width: auto;
-  background-color: #fff;
+  background-color: $lighter-gray;
 }
 
 select[multiple],

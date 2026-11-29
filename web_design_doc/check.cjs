@@ -54,6 +54,14 @@ async function check() {
     await ready(page);
     await isStop(page, '2012');
     assert.equal(await page.locator('body').getAttribute('data-style'), 'moon');
+    await page.evaluate(() => document.fonts.ready);
+    assert(
+      await page.locator('#garden-title').evaluate((title) => {
+        const style = getComputedStyle(title);
+        return parseFloat(style.fontSize) >= 55 && style.fontFamily.includes('Source Sans 3');
+      }),
+      'The desktop garden title must use its display size and site typeface'
+    );
     const garden = page.locator('.garden-canvas');
     // Approach DJI from just outside its activation radius, then walk with the keyboard.
     const dji = await page.locator('[data-stop="1"]').evaluate((a) => [Number(a.dataset.x), Number(a.dataset.z)]);
@@ -152,6 +160,13 @@ async function check() {
     await isStop(fallback, '2023');
     await fallback.goto(origin + '/publications/');
     assert.equal(await fallback.locator('[data-garden],link[href*="garden.css"]').count(), 0);
+    assert.equal(
+      await fallback.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor),
+      'rgb(16, 28, 54)'
+    );
+    assert(
+      await fallback.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily.includes('Source Sans 3'))
+    );
     await fallback.close();
     const plain = await newBrowserPage(browser, { javaScriptEnabled: false });
     await plain.goto(origin + '/zh/');
