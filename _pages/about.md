@@ -1,15 +1,12 @@
 ---
 permalink: /
-title: ""
+title: "About Me"
 excerpt: "About me"
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
-
-About Me
---------
 
 I am the co-founder and CTO of Mondo Robotics, a consumer robot company founded in 2025. Previously, I was a staff humanoid AI/robotics engineer at Tesla, working on the [Optimus](https://www.youtube.com/watch?v=cpraXaw7dyc) robot. Before moving to the Bay Area, I was a PhD student at Carnegie Mellon University (CMU), where I worked in the [Robot Exploration Lab](https://roboticexplorationlab.org/) and the [Biorobotics Lab](http://biorobotics.ri.cmu.edu/index.php) in the [Robotics Institute](https://www.ri.cmu.edu/). My research advisors were Professor [Zachary Manchester](https://www.ri.cmu.edu/ri-faculty/zachary-manchester/) and Professor [Howie Choset](https://www.ri.cmu.edu/ri-faculty/howie-choset/). My PhD research focused on state estimation for legged robots and complex robotic systems.
 
@@ -29,14 +26,14 @@ All of my research ideas are validated through rigorous mathematical derivations
 
 Robot Gallery
 ---------------
-<img src='/images/gifs/kick.gif' width='400' height='600'>
-<img src='/images/gifs/monkey.gif' width='400' height='600'>
-<img src='/images/gifs/daisy.gif' width='400' height='600'>
-<img src='/images/gifs/snow.gif' width='400' height='600'>
-<img src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='600'>
-<img src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='600'>
-<img src='/images/gifs/campus_compress.gif' width='400' height='600'>
-<img src='/images/gifs/go1_wall_touching.gif' width='400' height='600'>
+<img src='/images/gifs/kick.gif' width='400' height='226' alt='Quadruped balancing after a kick'>
+<img src='/images/gifs/monkey.gif' width='400' height='226' alt='Brachiation robot'>
+<img src='/images/gifs/daisy.gif' width='400' height='224' alt='Daisy hexapod robot'>
+<img src='/images/gifs/snow.gif' width='400' height='225' alt='Legged robot moving through snow'>
+<img src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='264' alt='Legged robot stepping experiment'>
+<img src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='225' alt='Reaction-wheel robot control experiment'>
+<img src='/images/gifs/campus_compress.gif' width='400' height='314' alt='Robot experiment on campus'>
+<img src='/images/gifs/go1_wall_touching.gif' width='400' height='225' alt='Go1 quadruped touching a wall'>
 
 ## Quadruped Legged Robot Control & Estimation (2020-present)
 <iframe width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

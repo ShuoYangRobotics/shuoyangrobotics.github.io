@@ -4,9 +4,14 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button type="button" aria-label="{{ ui.menu | default: 'Navigation menu' }}"><div class="navicon"></div></button>
+        <button type="button" class="hidden" aria-expanded="false" aria-controls="navigation-overflow" aria-label="{{ ui.menu | default: 'Navigation menu' }}"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ lang_prefix }}/"><span class="masthead__brand-full">{{ ui.site_title | default: site.title }}</span><span class="masthead__brand-short">{{ site.name }}</span></a></li>
+          {% assign brand = ui.site_title | default: site.title %}
+          {% assign name_length = site.name | size %}
+          {% assign brand_prefix = brand | slice: 0, name_length %}
+          <li class="masthead__menu-item masthead__menu-item--lg">
+            <a href="{{ base_path }}{{ lang_prefix }}/">{% if brand_prefix == site.name %}{{ site.name }}<span class="masthead__brand-detail">{{ brand | remove_first: site.name }}</span>{% else %}{{ brand }}{% endif %}</a>
+          </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
@@ -16,7 +21,7 @@
             <li class="masthead__menu-item"><a href="{{ domain }}{% unless domain == empty %}{{ lang_prefix }}{% endunless %}{{ link.url }}">{% if lang_prefix == empty %}{{ link.title }}{% else %}{{ link.zh | default: link.title }}{% endif %}</a></li>
           {% endfor %}
         </ul>
-        <ul class="hidden-links hidden"></ul>
+        <ul id="navigation-overflow" class="hidden-links hidden"></ul>
       </nav>
       {% if edition %}
         <nav class="language-switch" aria-label="Language / 语言">

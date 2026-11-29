@@ -44,7 +44,7 @@ layout: default
         {% endif %}
         
              
-        {% if page.citation and page.paperurl %}
+        {% if page.citation and page.paperurl and page.paperurl != empty %}
           <p>{{ ui.citation | default: "Recommended citation:" }} {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
         {% elsif page.citation %}
           <p>{{ ui.citation | default: "Recommended citation:" }} {{ page.citation }} </p>

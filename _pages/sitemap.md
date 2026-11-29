@@ -12,6 +12,7 @@ A list of all the posts and pages found on the site. For robots, an [XML version
 <h2>Pages</h2>
 {% assign english_pages = site.pages | where_exp: 'item', "item.lang != 'zh-CN'" %}
 {% for post in english_pages %}
+  {% unless post.title and post.title != empty and post.sitemap != false %}{% continue %}{% endunless %}
   {% include archive-single.html %}
 {% endfor %}
 

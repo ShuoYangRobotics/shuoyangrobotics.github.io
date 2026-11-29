@@ -7,7 +7,7 @@
 {% assign seo_url = seo_url | default: site.github.url %}
 
 {% assign site_title = ui.site_title | default: site.title %}
-{% if page.title and page.title != empty %}
+{% if page.url != '/' and page.title and page.title != empty %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site_title %}
 {% endif %}
 

@@ -84,10 +84,23 @@
     &:focus-visible { outline-offset: -3px; }
   }
 }
-.masthead__brand-short { display: none; }
 
 @media (max-width: 38em) {
   .masthead__menu-item--lg { padding-right: 0; }
-  .masthead__brand-full { display: none; }
-  .masthead__brand-short { display: inline; }
+  .masthead__brand-detail { display: none; }
+}
+
+/* Allow all destinations to wrap until the overflow menu is ready. */
+.masthead__menu .greedy-nav:not(.is-enhanced) {
+  .visible-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .visible-links li { display: block; }
+  .visible-links a { margin: 0 .5rem 0 0; }
+}
+
+.masthead__menu .greedy-nav button:focus-visible {
+  outline: 2px solid $text-color;
+  outline-offset: 2px;
 }

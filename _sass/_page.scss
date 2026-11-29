@@ -52,6 +52,10 @@
   }
 }
 
+.page__inner-wrap, .archive {
+  a, code { overflow-wrap: anywhere; }
+}
+
 .page__title {
   margin-top: 0;
   line-height: 1;
@@ -68,6 +72,12 @@
 
 .page__content {
   line-height: 1.75;
+
+  iframe[src*="youtube.com/embed/"][width][height] {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
   max-width: 760px;
 
   h2 {

@@ -9,15 +9,15 @@ redirect_from:
 
 {% include base_path %}
 
-Education
-======
+## Education
+
 * B.Eng. in Computer Engineering, Hong Kong University of Science & Technology (HKUST), 2012
 * M.Phil. in Electronic and Computer Engineering, Hong Kong University of Science & Technology (HKUST), 2015
 * Ph.D. in Mechanical Engineering, Carnegie Mellon University, 2023
 
-Work experience
-======
-* 2025.6-: Co-founder & CTO
+## Work experience
+
+* June 2025–present: Co-founder & CTO
   * Mondo Robotics
 
 * 2023-2025: Staff Humanoid AI/Robotics Engineer
@@ -51,25 +51,25 @@ Work experience
 ======
 *  -->
 
-Publications
-======
+## Publications
+
   <ul>{% for post in site.publications %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
-Talks
-======
+## Talks
+
   <ul>{% for post in site.talks %}
     {% include archive-single-talk-cv.html %}
   {% endfor %}</ul>
   
-Teaching
-======
+## Teaching
+
   <ul>{% for post in site.teaching %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
-Service and leadership
-======
+## Service and leadership
+
 * Reviewer for RA-L, ICRA, IROS, TCST, TAC, and TRO
 * Team lead of HKUST Robotics Team

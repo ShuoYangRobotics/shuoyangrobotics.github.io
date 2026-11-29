@@ -8,6 +8,9 @@ author_profile: true
 {% include base_path %}
 {% include group-by-array collection=site.posts field="categories" %}
 
+{% if group_names == empty %}
+  <p>Browse blog posts <a href="{{ '/tags/' | relative_url }}">by tag</a> or <a href="{{ '/year-archive/' | relative_url }}">by year</a>.</p>
+{% endif %}
 {% for category in group_names %}
   {% assign posts = group_items[forloop.index0] %}
   <h2 id="{{ category | slugify }}" class="archive__subtitle">{{ category }}</h2>

@@ -3,7 +3,6 @@ title: Memory, Models, Robots
 date: 2025-12-30
 permalink: /posts/2025/12/memory-model-robot/
 excerpt: Our most fragile feelings and beliefs are where our greatest strength lies.
-wide: true
 tags:
 - robotics
 - ai

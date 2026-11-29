@@ -174,5 +174,6 @@ This allows you to denote <var>variables</var>.
 {% include base_path %}
 {% assign english_pages = site.pages | where_exp: 'item', "item.lang != 'zh-CN'" %}
 {% for post in english_pages %}
+  {% unless post.title and post.title != empty and post.sitemap != false %}{% continue %}{% endunless %}
 {% include archive-single.html %}
 {% endfor %}
