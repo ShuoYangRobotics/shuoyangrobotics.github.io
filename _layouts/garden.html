@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign language = 'en' %}
+{% assign prefix = '' %}
+{% if page.lang == 'zh-CN' %}{% assign language = 'zh' %}{% assign prefix = '/zh' %}{% endif %}
+{% assign copy = site.data.garden[language] %}
+<main id="main" class="robot-garden" data-garden>
+  <section class="garden-hero" aria-labelledby="garden-title">
+    <div class="garden-intro">
+      <p class="garden-kicker">{{ copy.eyebrow }}</p>
+      <h1 id="garden-title">{{ copy.heading }} <em>{{ copy.emphasis }}</em></h1>
+      <p class="garden-deck">{{ copy.intro }}</p>
+      <div class="garden-actions">
+        <a class="garden-primary" href="#garden-story">{{ copy.explore }} <span aria-hidden="true">↘</span></a>
+        <a href="#biography" class="garden-bio-link">{{ copy.bio }}</a>
+      </div>
+    </div>
+    <div class="garden-viewport">
+      <div class="garden-stage">
+        <img class="garden-poster" src="{{ '/assets/garden/silver.webp' | relative_url }}" alt="" width="1120" height="700">
+        <canvas class="garden-canvas" tabindex="-1" aria-label="{{ copy.scene }}"></canvas>
+      </div>
+      <p class="garden-instructions" hidden><span aria-hidden="true">⌖</span> {{ copy.controls }}</p>
+    </div>
+  </section>
+
+  <section id="garden-story" aria-label="{{ copy.stops }}">
+    <div class="garden-rail">
+      {% for stop in site.data.garden.stops %}
+        <a href="#stop-{{ stop.year }}" data-stop="{{ forloop.index0 }}" data-x="{{ stop.x }}" data-z="{{ stop.z }}"><span>{{ stop.year }}</span></a>
+      {% endfor %}
+    </div>
+    <div class="garden-stories" aria-live="polite">
+      {% for stop in site.data.garden.stops %}{% assign story = stop[language] %}
+        <article class="garden-entry" id="stop-{{ stop.year }}">
+          <div class="garden-dateline"><span class="garden-year">{{ stop.year }}</span><p>{{ story.place }}</p></div>
+          <div class="garden-memory"><h2>{{ story.title }}</h2><p>{{ story.story }}</p><a href="{{ stop.url | prepend: prefix | relative_url }}">{{ story.link }} <span aria-hidden="true">↗</span></a></div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="garden-stepper" hidden>
+      <button type="button" data-step="-1" aria-label="{{ copy.previous }}">←</button>
+      <button type="button" data-step="1" aria-label="{{ copy.next }}">→</button>
+    </div>
+  </section>
+
+  <div class="garden-studies" hidden>
+    <span>{{ copy.design }}</span>
+    {% assign themes = 'silver,moon,blueprint' | split: ',' %}
+    {% for theme in themes %}<button type="button" data-style="{{ theme }}">{{ copy.styles[forloop.index0] }}</button>{% endfor %}
+  </div>
+  <details id="biography" class="garden-biography">
+    <summary>{{ copy.details }}</summary>
+    <div class="garden-bio-body">
+      {% include sidebar.html %}
+      <div class="page__content">{{ content }}</div>
+    </div>
+  </details>
+</main>
+<script type="module" src="{{ '/assets/garden/garden.js' | relative_url }}"></script>

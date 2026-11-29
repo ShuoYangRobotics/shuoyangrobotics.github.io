@@ -1,4 +1,5 @@
 ---
+layout: garden
 title: 关于我
 permalink: /zh/
 author_profile: true
@@ -21,32 +22,32 @@ excerpt: 我的机器人研究、创业经历与真机实验。
 
 ## 机器人影像
 
-<img src='/images/gifs/kick.gif' width='400' height='226' alt='四足机器人受到踢碰后保持平衡'>
-<img src='/images/gifs/monkey.gif' width='400' height='226' alt='摆臂攀爬机器人'>
-<img src='/images/gifs/daisy.gif' width='400' height='224' alt='Daisy 六足机器人'>
-<img src='/images/gifs/snow.gif' width='400' height='225' alt='足式机器人在雪地中行走'>
-<img src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='264' alt='足式机器人迈步实验'>
-<img src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='225' alt='反作用飞轮机器人控制实验'>
-<img src='/images/gifs/campus_compress.gif' width='400' height='314' alt='校园中的机器人实验'>
-<img src='/images/gifs/go1_wall_touching.gif' width='400' height='225' alt='Go1 四足机器人触墙实验'>
+<img loading="lazy" src='/images/gifs/kick.gif' width='400' height='226' alt='四足机器人受到踢碰后保持平衡'>
+<img loading="lazy" src='/images/gifs/monkey.gif' width='400' height='226' alt='摆臂攀爬机器人'>
+<img loading="lazy" src='/images/gifs/daisy.gif' width='400' height='224' alt='Daisy 六足机器人'>
+<img loading="lazy" src='/images/gifs/snow.gif' width='400' height='225' alt='足式机器人在雪地中行走'>
+<img loading="lazy" src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='264' alt='足式机器人迈步实验'>
+<img loading="lazy" src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='225' alt='反作用飞轮机器人控制实验'>
+<img loading="lazy" src='/images/gifs/campus_compress.gif' width='400' height='314' alt='校园中的机器人实验'>
+<img loading="lazy" src='/images/gifs/go1_wall_touching.gif' width='400' height='225' alt='Go1 四足机器人触墙实验'>
 
 ## 四足机器人的控制与状态估计（2020 年至今）
-<iframe width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/9oR7xTKAK3Q" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/9oR7xTKAK3Q" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## 六足机器人的控制与状态估计（2019–2020）
-<iframe width="560" height="315" src="https://www.youtube.com/embed/f3L8R5Vx6Z0" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/f3L8R5Vx6Z0" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## 摆臂攀爬机器人（2019）
-<iframe width="560" height="315" src="https://www.youtube.com/embed/sFB8XxQ0tDo" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/sFB8XxQ0tDo" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## 四旋翼飞行器的控制与状态估计（2012–2014）
-<iframe width="560" height="315" src="https://www.youtube.com/embed/k6MX3KqZq-A" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/k6MX3KqZq-A" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ZkYrlb8Nj8o" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/ZkYrlb8Nj8o" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## 乒乓球收集机器人（2011）
-<iframe width="560" height="315" src="https://www.youtube.com/embed/iSqDgWFeXnU" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/iSqDgWFeXnU" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

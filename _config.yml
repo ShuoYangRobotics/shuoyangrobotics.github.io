@@ -102,7 +102,7 @@ author:
   instagram        :
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           :
-  linkedin         : "https://www.linkedin.com/in/shuo-yang-28414660/"
+  linkedin         : "shuo-yang-28414660"
   orcid            : #"http://orcid.org/yourorcidurl"
   pinterest        :
   soundcloud       :
@@ -123,6 +123,7 @@ include:
   - _pages
   - files
 exclude:
+  - web_design_doc
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

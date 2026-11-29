@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./InstrumentSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+
+.garden-home {
+  --paper: #f2f5f8;
+  --ink: #122233;
+  --muted: #44576b;
+  --line: #b8c5d2;
+  --accent: #214fce;
+  --surface: #e5ecf4;
+  --grid: rgba(51, 88, 130, .075);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.garden-home[data-style="moon"] {
+  --paper: #101c36;
+  --ink: #ebf3ff;
+  --muted: #b8c5da;
+  --line: #485776;
+  --accent: #96baff;
+  --surface: #1a2d4c;
+  --grid: rgba(138, 186, 252, .055);
+}
+.garden-home[data-style="blueprint"] {
+  --paper: #103e94;
+  --ink: #f2f6ff;
+  --muted: #c4dcff;
+  --line: #7297ce;
+  --accent: #dceeff;
+  --surface: #194da7;
+  --grid: rgba(191, 223, 255, .12);
+}
+.garden-home [hidden] { display: none !important; }
+.garden-home .masthead { background: var(--paper); border-color: var(--line); animation: none; }
+.garden-home .masthead__inner-wrap { max-width: 1540px; padding: 13px clamp(18px, 4.6vw, 76px); }
+.garden-home .greedy-nav { background: transparent; }
+.garden-home .greedy-nav .visible-links a, .garden-home .language-switch a { color: var(--ink); }
+.garden-home .language-switch { border-color: var(--line); }
+.garden-home .language-switch a[aria-current] { color: var(--paper); background: var(--ink); }
+.garden-home .greedy-nav .visible-links a { font-size: .88em; }
+.garden-home .page__footer { background: var(--paper); border-color: var(--line); color: var(--muted); }
+.garden-home .page__footer a { color: inherit; }
+.garden-home #main.robot-garden {
+  display: block;
+  max-width: 1540px;
+  padding: 0 clamp(18px, 4.6vw, 76px) 56px;
+  margin: auto;
+  animation: none;
+}
+.garden-hero {
+  display: grid;
+  grid-template-columns: minmax(280px, .8fr) minmax(0, 1.58fr);
+  align-items: center;
+  min-height: clamp(485px, 41vw, 650px);
+  gap: 0;
+  position: relative;
+}
+.garden-intro { padding: 2.8rem 0; position: relative; z-index: 1; }
+.garden-kicker, .garden-instructions, .garden-dateline p, .garden-studies, .garden-rail {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .035em;
+}
+.garden-kicker {
+  display: flex; align-items: center; gap: .75em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 22px;
+}
+.garden-kicker::before { content: ""; width: 20px; height: 2px; background: var(--accent); }
+.garden-home #garden-title {
+  font: 450 clamp(62px, 6.4vw, 102px)/.91 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.064em; word-spacing: .035em; color: var(--ink); margin: 0;
+}
+#garden-title em {
+  font: italic 1.19em/.90 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.045em; color: var(--accent); display: block;
+}
+.garden-home:lang(zh) #garden-title { font-size: clamp(60px, 6vw, 90px); line-height: 1.05; letter-spacing: -.045em; }
+.garden-home:lang(zh) #garden-title em { font-family: "Songti SC", "Noto Serif CJK SC", serif; font-size: 1.06em; }
+.garden-deck { max-width: 35ch; color: var(--muted); font-size: clamp(15px, 1.16vw, 19px); line-height: 1.55; margin: 26px 0 22px; }
+.garden-actions { display: flex; flex-wrap: wrap; gap: 12px 23px; align-items: center; }
+.garden-home .garden-actions a, .garden-memory a { font-size: 14px; font-weight: 600; }
+.garden-primary { display: inline-flex; gap: 1.5em; align-items: center; border-radius: 3px; padding: 12px 16px; background: var(--ink); color: var(--paper) !important; text-decoration: none; }
+.garden-primary:hover { background: var(--accent); }
+.garden-bio-link, .garden-memory a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.garden-viewport { position: relative; min-width: 0; }
+.garden-stage {
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.60;
+  background-image: radial-gradient(var(--grid) .85px, transparent .9px);
+  background-size: 12px 12px;
+  border-radius: 5%;
+}
+.garden-stage::after { content: ""; position: absolute; pointer-events: none; inset: 0; z-index: -1; background: radial-gradient(ellipse closest-side, transparent 65%,var(--paper)); }
+.garden-poster, .garden-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.garden-poster { object-fit: contain; }
+.garden-canvas { opacity: 0; pointer-events: none; cursor: crosshair; touch-action: pan-y; }
+.garden-stage.is-ready .garden-canvas { opacity: 1; pointer-events: auto; }
+.garden-stage.is-ready .garden-poster { visibility: hidden; }
+.garden-instructions { color: var(--muted); text-align: center; margin: -4px 0 9px; font-size: 11px; line-height: 1.5; }
+.garden-instructions span { color: var(--accent); font-size: 1.4em; }
+.garden-home :is(a, button, summary, canvas):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#garden-story { position: relative; scroll-margin-top: 12px; }
+.garden-rail {
+  display: flex; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  position: relative; margin: 0; padding: 0; align-items: stretch;
+}
+.garden-rail a { flex: 1; display: flex; gap: 10px; justify-content: center; align-items: center; min-height: 55px; text-decoration: none; color: var(--muted); }
+.garden-rail a::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.garden-rail a[aria-current], .garden-rail a:hover { color: var(--accent); background: var(--surface); }
+.garden-rail a[aria-current] { box-shadow: inset 0 -2px currentColor; }
+.garden-rail a[aria-current]::before { background: currentColor; }
+.garden-entry { display: grid; grid-template-columns: minmax(170px,.8fr) minmax(0,1.58fr); padding: 31px 100px 30px 0; border-bottom: 1px solid var(--line); }
+.garden-year { display: block; font-size: clamp(46px, 4.7vw, 74px); font-weight: 450; letter-spacing: -.085em; line-height: .95; }
+.garden-dateline p { margin: 11px 16px 0 2px; color: var(--muted); text-transform: uppercase; line-height: 1.5; }
+.garden-memory { max-width: 67ch; }
+.garden-memory h2 { font-size: clamp(22px, 2.15vw, 34px); font-weight: 550; letter-spacing: -.048em; margin: 0 0 7px; color: var(--ink); line-height: 1.14; }
+.garden-memory p { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0 0 8px; }
+.garden-stepper { display: flex; gap: 6px; position: absolute; top: 83px; right: 0; }
+.garden-stepper button, .garden-studies button {
+  appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 2px; color: var(--ink); cursor: pointer; font: inherit;
+}
+.garden-stepper button { width: 36px; height: 36px; font-size: 20px; }
+.garden-stepper button:disabled { opacity: .32; cursor: default; }
+.garden-studies { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 19px 0; color: var(--muted); }
+.garden-studies > span { margin-right: 7px; }
+.garden-studies button { padding: 7px 10px; }
+.garden-studies button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.garden-biography { border-top: 1px solid var(--line); margin-top: 30px; }
+.garden-biography summary { cursor: pointer; padding: 16px 0; font-weight: 550; }
+.garden-bio-body { display: grid; grid-template-columns: minmax(170px, .4fr) minmax(0, 1.6fr); gap: 32px; }
+.garden-biography .sidebar { position: static; float: none; width: auto; margin: 0; padding: 10px 0; }
+.garden-biography .author__urls { color: var(--ink); background: var(--paper); }
+.garden-biography .page__content { padding: 10px 0 35px; color: var(--ink); }
+.garden-biography a { color: var(--accent); }
+.garden-home[data-style="moon"] .garden-stage { background: radial-gradient(ellipse, #1a365e 0, var(--paper) 70%); }
+.garden-home[data-style="moon"] #garden-title em { color: #b2cdff; text-shadow: 0 0 45px #739ff04a; }
+.garden-home[data-style="blueprint"] .garden-stage { border: 1px solid var(--line); border-radius: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px,transparent 1px); background-size: 20px 20px; }
+.garden-home[data-style="blueprint"] .garden-stage::after { display: none; }
+.garden-home[data-style="blueprint"] #garden-title em { text-transform: uppercase; font: 500 .75em/1.1 var(--mono); letter-spacing: -.08em; }
+@media (max-width: 800px) {
+  .garden-bio-body { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .garden-hero { grid-template-columns: 1fr; gap: 0; padding-top: 33px; min-height: 0; }
+  .garden-intro { padding: 0; }
+  .garden-home #garden-title { font-size: clamp(57px, 9vw, 78px); }
+  #garden-title em { display: inline-block; white-space: nowrap; }
+  .garden-home:lang(zh) #garden-title { font-size: clamp(43px, 12.5vw, 70px); }
+  .garden-kicker { margin-bottom: 12px; }
+  .garden-deck { max-width: 47ch; margin: 13px 0 15px; }
+  .garden-viewport { margin: 0 -4px; }
+  .garden-stage { aspect-ratio: 1.85; }
+  .garden-entry { grid-template-columns: 1fr 2fr; gap: 16px; padding-right: 0; }
+  .garden-stepper { position: static; margin: 8px 0 14px; justify-content: flex-end; }
+}
+@media (max-width: 490px) {
+  .garden-hero { padding-top: 26px; }
+  .garden-stage { aspect-ratio: 1.34; }
+  .garden-instructions { font-size: 10px; }
+  .garden-rail a { gap: 5px; min-height: 44px; }
+  .garden-entry { grid-template-columns: 1fr; padding: 18px 0; gap: 13px; }
+  .garden-dateline { display: flex; gap: 12px; align-items: center; }
+  .garden-year { font-size: 37px; }
+  .garden-dateline p { font-size: 10px; margin: 0; }
+  .garden-memory h2 { font-size: 25px; }
+  .garden-stepper { margin-bottom: 0; }
+}
+.garden-home[data-style="moon"] #garden-title em {
+  font: 330 1.05em/.98 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -.083em;
+}
+.garden-home[data-style="moon"] .garden-hero {
+  background-image: radial-gradient(ellipse at 78% 39%, #20345163, transparent 49%);
+}
+.garden-home[data-style="blueprint"] .garden-kicker { text-transform: none; }
+.garden-home[data-style="blueprint"] .garden-intro { border-top: 1px dashed var(--line); margin-right: 9%; }
+@media (max-width: 800px) {
+  .garden-home[data-style="blueprint"] .garden-intro { border-top: 0; margin-right: 0; }
+}

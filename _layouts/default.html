@@ -9,9 +9,12 @@ layout: compress
   <head>
     {% include head.html %}
     {% include head/custom.html %}
+    {% if page.layout == 'garden' %}
+      <link rel="stylesheet" href="{{ '/assets/garden/garden.css' | relative_url }}">
+    {% endif %}
   </head>
 
-  <body>
+  <body{% if page.layout == 'garden' %} class="garden-home"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

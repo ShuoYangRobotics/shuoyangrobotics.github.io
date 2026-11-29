@@ -1,4 +1,5 @@
 ---
+layout: garden
 permalink: /
 title: "About Me"
 excerpt: "About me"
@@ -26,32 +27,32 @@ All of my research ideas are validated through rigorous mathematical derivations
 
 Robot Gallery
 ---------------
-<img src='/images/gifs/kick.gif' width='400' height='226' alt='Quadruped balancing after a kick'>
-<img src='/images/gifs/monkey.gif' width='400' height='226' alt='Brachiation robot'>
-<img src='/images/gifs/daisy.gif' width='400' height='224' alt='Daisy hexapod robot'>
-<img src='/images/gifs/snow.gif' width='400' height='225' alt='Legged robot moving through snow'>
-<img src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='264' alt='Legged robot stepping experiment'>
-<img src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='225' alt='Reaction-wheel robot control experiment'>
-<img src='/images/gifs/campus_compress.gif' width='400' height='314' alt='Robot experiment on campus'>
-<img src='/images/gifs/go1_wall_touching.gif' width='400' height='225' alt='Go1 quadruped touching a wall'>
+<img loading="lazy" src='/images/gifs/kick.gif' width='400' height='226' alt='Quadruped balancing after a kick'>
+<img loading="lazy" src='/images/gifs/monkey.gif' width='400' height='226' alt='Brachiation robot'>
+<img loading="lazy" src='/images/gifs/daisy.gif' width='400' height='224' alt='Daisy hexapod robot'>
+<img loading="lazy" src='/images/gifs/snow.gif' width='400' height='225' alt='Legged robot moving through snow'>
+<img loading="lazy" src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='264' alt='Legged robot stepping experiment'>
+<img loading="lazy" src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='225' alt='Reaction-wheel robot control experiment'>
+<img loading="lazy" src='/images/gifs/campus_compress.gif' width='400' height='314' alt='Robot experiment on campus'>
+<img loading="lazy" src='/images/gifs/go1_wall_touching.gif' width='400' height='225' alt='Go1 quadruped touching a wall'>
 
 ## Quadruped Legged Robot Control & Estimation (2020-present)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/9oR7xTKAK3Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/9oR7xTKAK3Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Hexapod Legged Robot Control & Estimation (2019-2020)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/f3L8R5Vx6Z0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/f3L8R5Vx6Z0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Brachiation Robot (2019)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/sFB8XxQ0tDo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/sFB8XxQ0tDo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Quadrotor Control & Estimation (2012-2014)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/k6MX3KqZq-A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/k6MX3KqZq-A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ZkYrlb8Nj8o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/ZkYrlb8Nj8o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Ping-Pong Ball Collector (2011)
-<iframe width="560" height="315" src="https://www.youtube.com/embed/iSqDgWFeXnU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/iSqDgWFeXnU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
