@@ -10,7 +10,8 @@ author_profile: true
 A list of all the posts and pages found on the site. For robots, an [XML version]({{ base_path }}/sitemap.xml) is also available.
 
 <h2>Pages</h2>
-{% for post in site.pages %}
+{% assign english_pages = site.pages | where_exp: 'item', "item.lang != 'zh-CN'" %}
+{% for post in english_pages %}
   {% include archive-single.html %}
 {% endfor %}
 

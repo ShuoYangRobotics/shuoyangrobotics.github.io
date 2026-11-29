@@ -1,0 +1,11 @@
+---
+title: 页面归档
+permalink: /zh/page-archive/
+layout: archive
+author_profile: false
+---
+
+{% assign entries = site.pages | where: "lang", "zh-CN" | sort: "url" %}
+<ul>{% for entry in entries %}{% unless entry.section or entry.sitemap == false or entry.title == nil %}
+  <li><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></li>
+{% endunless %}{% endfor %}</ul>

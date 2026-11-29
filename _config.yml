@@ -245,6 +245,15 @@ defaults:
       author_profile: true
       share: true
 
+  - scope:
+      path: "zh"
+    values:
+      lang: zh-CN
+  - scope:
+      path: "zh/posts"
+    values:
+      share: true
+
 # Sass/SCSS
 sass:
   sass_dir: _sass

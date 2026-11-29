@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /zh/feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+  <title>Shuo Yang 的博客</title>
+  <id>{{ '/zh/' | absolute_url }}</id>
+  <link rel="self" href="{{ '/zh/feed.xml' | absolute_url }}"/>
+  <link href="{{ '/zh/year-archive/' | absolute_url }}"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.name | xml_escape }}</name></author>
+  {% assign posts = site.pages | where: 'section', 'posts' | sort: 'date' | reverse %}
+  {% for post in posts %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <id>{{ post.url | absolute_url }}</id>
+    <link href="{{ post.url | absolute_url }}"/>
+    <updated>{{ post.date | date_to_xmlschema }}</updated>
+    <summary>{{ post.excerpt | strip_html | xml_escape }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

@@ -1,0 +1,52 @@
+---
+title: 关于我
+permalink: /zh/
+author_profile: true
+excerpt: 我的机器人研究、创业经历与真机实验。
+---
+
+我是妙动科技（Mondo Robotics）的联合创始人兼首席技术官。这是一家成立于 2025 年的消费机器人公司。此前我在特斯拉担任人形机器人 AI 与机器人技术的 Staff 工程师，参与 [Optimus](https://www.youtube.com/watch?v=cpraXaw7dyc) 的研发。来到湾区之前，我在卡内基梅隆大学（CMU）[机器人研究所](https://www.ri.cmu.edu/)攻读博士，在[机器人探索实验室](https://roboticexplorationlab.org/)和[仿生机器人实验室](http://biorobotics.ri.cmu.edu/index.php)开展研究。我的导师是 [Zachary Manchester](https://www.ri.cmu.edu/ri-faculty/zachary-manchester/) 教授和 [Howie Choset](https://www.ri.cmu.edu/ri-faculty/howie-choset/) 教授。我的博士课题是足式机器人和复杂机器人系统的状态估计。
+
+我于 2012 年和 2015 年在[香港科技大学](https://www.ust.hk/)分别获得计算机工程学士和电子与计算机工程哲学硕士学位。本科期间，我连续三年担任港科大机器人队队长，代表香港参加[亚太广播联盟机器人大赛](https://en.wikipedia.org/wiki/ABU_Robocon)。读研期间，我在 2014 年带领港科大 IARC 队，在已有二十多年历史的[国际空中机器人大赛](http://www.aerialroboticscompetition.org/)取得佳绩。我的部分硕士研究成果应用到了大疆 [A3](https://www.dji.com/a3) 飞控的算法中。
+
+加入 CMU 之前，我在[大疆](https://www.dji.com/)工作了五年。很荣幸能参与这段用无人机技术改变世界的历程。我从算法工程师做起，后来担任项目技术负责人，带队研发无人机和机器人。我直接参与过的产品包括 [Inspire 1](https://www.dji.com/inspire-1)、[Phantom 3](https://www.dji.com/phantom-3-pro)、[Phantom 4](https://www.dji.com/phantom-4)、[Matrice 100](https://www.dji.com/matrice100)、[Mavic](https://www.dji.com/mavic) 和多款[机器人产品](https://www.dji.com/robomaster-s1)。我和团队开发的 Matrice 100 曾是广受欢迎的无人机科研平台之一。
+
+除了研究，我也热爱机器人教育。在大疆，我负责过 [RoboMaster 机甲大师](https://www.robomaster.com/en-US) 教育项目。我们为学生创造动手造机器人的机会，也让更多人看到了他们的作品。多家国际媒体报道过我在这些项目中的工作。
+
+## 研究方向
+
+我用数值优化方法，让足式机器人实现稳定控制，以及精确、低漂移的长期状态估计。我研究的出发点是控制与估计之间的内在联系。两者互为对偶，为其中一方发展出的数学工具也能用于另一方，例如因子图和带约束的轨迹优化。
+
+我用严格的数学推导或硬件实验验证研究思路。我的控制与估计软件项目都在 [GitHub](https://github.com/ShuoYangRobotics) 上开源。
+
+## 机器人影像
+
+<img src='/images/gifs/kick.gif' width='400' height='600'>
+<img src='/images/gifs/monkey.gif' width='400' height='600'>
+<img src='/images/gifs/daisy.gif' width='400' height='600'>
+<img src='/images/gifs/snow.gif' width='400' height='600'>
+<img src='/images/gifs/combine_highbay_good_stepping_0120.gif' width='400' height='600'>
+<img src='/images/gifs/reaction_wheel_mpc2.gif' width='400' height='600'>
+<img src='/images/gifs/campus_compress.gif' width='400' height='600'>
+<img src='/images/gifs/go1_wall_touching.gif' width='400' height='600'>
+
+## 四足机器人的控制与状态估计（2020 年至今）
+<iframe width="560" height="315" src="https://www.youtube.com/embed/TP46zgruig4" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/9oR7xTKAK3Q" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## 六足机器人的控制与状态估计（2019–2020）
+<iframe width="560" height="315" src="https://www.youtube.com/embed/f3L8R5Vx6Z0" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## 摆臂攀爬机器人（2019）
+<iframe width="560" height="315" src="https://www.youtube.com/embed/sFB8XxQ0tDo" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## 四旋翼飞行器的控制与状态估计（2012–2014）
+<iframe width="560" height="315" src="https://www.youtube.com/embed/k6MX3KqZq-A" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ZkYrlb8Nj8o" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## 乒乓球收集机器人（2011）
+<iframe width="560" height="315" src="https://www.youtube.com/embed/iSqDgWFeXnU" title="机器人实验视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

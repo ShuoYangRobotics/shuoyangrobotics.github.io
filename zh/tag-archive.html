@@ -1,0 +1,12 @@
+---
+title: 按标签浏览博客
+permalink: /zh/tags/
+layout: archive
+author_profile: true
+---
+
+{% for tag in site.tags %}
+  <h2 class="archive__subtitle" id="{{ tag[0] | slugify }}">{{ site.data.zh-tags[tag[0]] | default: tag[0] }}</h2>
+  {% assign tag_name = tag[0] %}
+  {% include zh-list.html section="posts" tag=tag_name %}
+{% endfor %}

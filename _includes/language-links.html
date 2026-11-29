@@ -1,0 +1,9 @@
+{% assign en_path = page.url %}
+{% if page.lang == 'zh-CN' %}{% assign en_path = page.url | remove_first: '/zh' %}{% endif %}
+{% assign zh_path = en_path | prepend: '/zh' %}
+{% assign edition = site.pages | where: 'url', zh_path | first %}
+{% if edition %}
+  <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_path | absolute_url }}">
+  <script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
+{% endif %}

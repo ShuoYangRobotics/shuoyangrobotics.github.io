@@ -3,3 +3,7 @@
 {% else %}
   {% assign base_path = site.github.url %}
 {% endif %}
+{% assign locale = page.lang | default: site.locale %}
+{% assign ui = site.data.ui-text[locale] %}
+{% assign lang_prefix = '' %}
+{% if locale == 'zh-CN' %}{% assign lang_prefix = '/zh' %}{% endif %}

@@ -4,20 +4,26 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button type="button" aria-label="{{ ui.menu | default: 'Navigation menu' }}"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ lang_prefix }}/"><span class="masthead__brand-full">{{ ui.site_title | default: site.title }}</span><span class="masthead__brand-short">{{ site.name }}</span></a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
               {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            <li class="masthead__menu-item"><a href="{{ domain }}{% unless domain == empty %}{{ lang_prefix }}{% endunless %}{{ link.url }}">{% if lang_prefix == empty %}{{ link.title }}{% else %}{{ link.zh | default: link.title }}{% endif %}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      {% if edition %}
+        <nav class="language-switch" aria-label="Language / 语言">
+          <a href="{{ en_path | relative_url }}" hreflang="en" lang="en" aria-label="English"{% unless page.lang == 'zh-CN' %} aria-current="page"{% endunless %}>EN</a>
+          <a href="{{ zh_path | relative_url }}" hreflang="zh-CN" lang="zh-CN" aria-label="简体中文"{% if page.lang == 'zh-CN' %} aria-current="page"{% endif %}>CN</a>
+        </nav>
+      {% endif %}
     </div>
   </div>
 </div>

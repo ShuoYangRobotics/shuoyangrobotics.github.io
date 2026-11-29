@@ -1,0 +1,16 @@
+---
+title: 按分类浏览博客
+permalink: /zh/categories/
+layout: archive
+author_profile: true
+---
+
+{% if site.categories == empty %}<p>目前可<a href="{{ '/zh/tags/' | relative_url }}">按标签</a>或<a href="{{ '/zh/year-archive/' | relative_url }}">按年份</a>浏览文章。</p>{% endif %}
+{% for category in site.categories %}
+  <h2>{{ category[0] }}</h2>
+  <ul>{% for post in category[1] %}
+    {% assign url = post.url | prepend: '/zh' %}
+    {% assign entry = site.pages | where: 'url', url | first %}
+    {% if entry %}<li><a href="{{ url | relative_url }}">{{ entry.title }}</a></li>{% endif %}
+  {% endfor %}</ul>
+{% endfor %}

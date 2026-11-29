@@ -6,6 +6,7 @@ author_profile: false
 ---
 
 {% include base_path %}
-{% for post in site.pages %}
+{% assign english_pages = site.pages | where_exp: 'item', "item.lang != 'zh-CN'" %}
+{% for post in english_pages %}
   {% include archive-single.html %}
 {% endfor %}

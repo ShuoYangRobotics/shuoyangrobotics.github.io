@@ -1,21 +1,27 @@
 # main links links
 main:
   - title: "Publications"
+    zh: "论文"
     url: /publications/
 
   - title: "Talks"
+    zh: "演讲"
     url: /talks/    
 
   - title: "Teaching"
+    zh: "教学"
     url: /teaching/    
     
   - title: "Portfolio"
+    zh: "项目"
     url: /portfolio/
         
   - title: "Blog Posts"
+    zh: "博客"
     url: /year-archive/
     
   - title: "CV"
+    zh: "简历"
     url: /cv/
     
   # - title: "Guide"

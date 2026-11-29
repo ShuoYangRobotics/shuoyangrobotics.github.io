@@ -1,0 +1,17 @@
+{% assign entries = site.pages | where: "section", include.section | sort: "date" | reverse %}
+{% for entry in entries %}
+  {% if include.tag %}
+    {% unless entry.tags contains include.tag %}{% continue %}{% endunless %}
+  {% endif %}
+  {% if include.years %}
+    {% assign year = entry.date | date: "%Y" %}
+    {% if year != last_year %}<h2 class="archive__subtitle" id="{{ year }}">{{ year }}</h2>{% endif %}
+    {% assign last_year = year %}
+  {% endif %}
+  <article class="archive__item">
+    <h3 class="archive__item-title"><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+    {% if entry.venue %}<p>{{ entry.venue }} · {{ entry.date | date: "%Y" }}</p>
+    {% elsif entry.date %}<p class="page__date">{{ entry.date | date: "%Y年%-m月%-d日" }}</p>{% endif %}
+    {% if entry.excerpt %}<div class="archive__item-excerpt">{{ entry.excerpt | markdownify }}</div>{% endif %}
+  </article>
+{% endfor %}
