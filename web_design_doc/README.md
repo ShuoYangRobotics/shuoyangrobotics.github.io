@@ -22,6 +22,18 @@ For Shuo’s site, the first object is a machine visitors can drive. A low platf
 
 Each style has a full-resolution desktop capture. The phone capture shows how the Chinese introduction, garden and timeline stack. [Silver Garden](previews/silver.jpg) · [Blue Hour](previews/moon.jpg) · [Blueprint](previews/blueprint.jpg) · [Chinese mobile](previews/mobile-zh.jpg)
 
+## Blue Hour background studies
+
+These three local mockups show the same 2018 waypoint. The title, robot, Unitree A1 photo and timeline stay in place so the effect of the background is easy to judge.
+
+| Background | Design idea |
+| --- | --- |
+| [Scanned terrain](previews/backgrounds/desktop-scanned-terrain.webp) | Selected for the site. Silver-blue points form a valley around the platform. The distant ridge rises behind the moon gate. |
+| [Moonlit ridges](previews/backgrounds/desktop-moonlit-ridges.webp) | Layers of blue hills and narrow bands of mist give the bonsai a distant landscape. This creates the quietest, most garden-like setting. |
+| [Flight paths](previews/backgrounds/desktop-flight-paths.webp) | Thin trajectories arc behind the platform, with small circles marking sampled positions. The curves tie the garden to Shuo's earlier work in flight control. |
+
+Both homepages use the full landscape, with a taller composition for phones. The other pages use a shallow ridge beneath the navigation and keep the reading column solid navy. The terrain is rendered ahead of time as three local WebP images. [Landscape generator](render-terrain.cjs) · [Publication page](previews/publications-en.jpg) · [Article page](previews/essay-zh.jpg)
+
 ## The walk
 
 | Ground marker | Place | Story |
@@ -61,6 +73,7 @@ For changes to copy, fonts or page styles, pass `--screens-only` to refresh the 
 garden_tools="$(mktemp -d)"
 npm install --prefix "$garden_tools" --no-audit --no-fund playwright-core@1.55.0
 NODE_PATH="$garden_tools/node_modules" node web_design_doc/check.cjs
+NODE_PATH="$garden_tools/node_modules" node web_design_doc/render-terrain.cjs
 NODE_PATH="$garden_tools/node_modules" node web_design_doc/capture.cjs
 ```
 

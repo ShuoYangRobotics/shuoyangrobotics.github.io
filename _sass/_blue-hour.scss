@@ -43,7 +43,20 @@ a:hover { color: var(--ink); }
   padding-inline: clamp(18px, 4.6vw, 76px);
 }
 .masthead__inner-wrap { padding-block: 13px; }
+@media screen {
+  body:not(.garden-home) .masthead::after {
+    content: "";
+    display: block;
+    height: clamp(44px, 5.2vw, 80px);
+    border-top: 1px solid var(--line);
+    background: url("../terrain/ridge.webp") 82% center / cover no-repeat;
+    opacity: .82;
+    pointer-events: none;
+  }
+}
 .greedy-nav { background: transparent; }
+// Moving links between the two lists must update their measured widths immediately.
+.greedy-nav a { transition-property: color; }
 .greedy-nav .visible-links a { font-size: .94em; color: var(--ink); }
 .greedy-nav .visible-links a::before { background: var(--accent); }
 .greedy-nav button, .greedy-nav .hidden-links, .author__urls { color: var(--ink); background: var(--surface); }

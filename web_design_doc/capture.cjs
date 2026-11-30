@@ -1,7 +1,7 @@
 // Capture the working local homepage. See README.md for the one-time dependencies.
 const { chromium } = require('playwright-core');
 const { execFileSync } = require('node:child_process');
-const { mkdtemp, mkdir, readFile, rm } = require('node:fs/promises');
+const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 
@@ -19,6 +19,19 @@ async function main() {
     await mkdir(preview, { recursive: true });
     const page = await browser.newPage({ viewport: { width: 1440, height: 1010 }, deviceScaleFactor: 1 });
     await page.route(/^https:\/\//, (route) => route.abort());
+    const screensOnly = process.argv.includes('--screens-only');
+    if (!screensOnly) {
+      // Only the offline poster export needs to retain the finished WebGL frame.
+      await page.addInitScript(() => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, options, ...rest) {
+          if (this.matches('.garden-canvas') && type.startsWith('webgl')) {
+            options = { ...options, preserveDrawingBuffer: true };
+          }
+          return getContext.call(this, type, options, ...rest);
+        };
+      });
+    }
     for (const style of ['silver', 'moon', 'blueprint']) {
       await page.goto(origin + '/?style=' + style, { waitUntil: 'domcontentloaded' });
       await page.locator('.garden-stage.is-ready').waitFor();
@@ -26,17 +39,20 @@ async function main() {
       await page.locator('.garden-poster').evaluate((img) => img.decode().catch(() => {}));
       await page.waitForTimeout(350);
       await page.screenshot({ path: path.join(preview, style + '.jpg'), type: 'jpeg', quality: 89 });
-      if (process.argv.includes('--screens-only')) continue;
-      // Photograph the same live geometry for the first paint and WebGL fallback.
+      if (screensOnly) continue;
+      // Export only the rendered scene so the poster can sit over any background.
       const isolate = await page.addStyleTag({
-        content:
-          'html, body, .garden-hero, .garden-stage {background:transparent!important}' +
-          '.garden-stage {position:fixed!important;inset:0!important;width:1120px!important;height:700px!important;z-index:100!important;border:0!important}' +
-          '.garden-stage::after,.garden-poster,.garden-intro,.garden-instructions,.masthead,#garden-story,.garden-biography,.page__footer{visibility:hidden!important}'
+        content: '.garden-stage {width:1120px!important;height:700px!important;border:0!important}'
       });
-      await page.waitForTimeout(250);
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('.garden-canvas');
+        return canvas.width === 1120 && canvas.height === 700;
+      });
+      const pixels = await page.locator('.garden-canvas').evaluate((canvas) =>
+        new Promise((resolve) => requestAnimationFrame(() => resolve(canvas.toDataURL('image/png').split(',')[1])))
+      );
       const png = path.join(temp, style + '.png');
-      await page.locator('.garden-canvas').screenshot({ path: png, omitBackground: true });
+      await writeFile(png, Buffer.from(pixels, 'base64'));
       execFileSync('cwebp', ['-quiet', '-q', '87', png, '-o', path.join(assets, style + '.webp')]);
       await isolate.evaluate((el) => el.remove());
     }

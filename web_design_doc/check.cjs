@@ -131,6 +131,8 @@ async function check() {
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(150);
+        const terrain = await page.locator('.garden-hero').evaluate((hero) => getComputedStyle(hero).backgroundImage);
+        assert(terrain.includes(width <= 800 ? '/terrain/garden-mobile.webp' : '/terrain/garden.webp'));
         assert(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
           'Overflow at ' + width + edition
@@ -180,6 +182,8 @@ async function check() {
     await isStop(fallback, '2023');
     await fallback.goto(origin + '/publications/');
     assert.equal(await fallback.locator('[data-garden],link[href*="garden.css"]').count(), 0);
+    assert((await fallback.locator('.masthead').evaluate((header) =>
+      getComputedStyle(header, '::after').backgroundImage)).includes('/terrain/ridge.webp'));
     assert.equal(
       await fallback.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor),
       'rgb(16, 28, 54)'
